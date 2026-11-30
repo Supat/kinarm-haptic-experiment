@@ -65,7 +65,8 @@ hr{border:0;border-top:1px solid var(--line);margin:2px 0}
   <h1>spidar_v1 Preview</h1>
   <p class="sub">What the subject sees for the SPIDAR port: top-down through the mirror, the ball rolls from the right
   into the resting hand. Geometry, state machine and contact physics follow <code>task/ball_engine_eml.m</code> and
-  <code>protocols/make_spidar_v1.py</code>. Three drawn sizes and three slope lengths; the contact ball is always 3 cm.</p>
+  <code>protocols/make_spidar_v1.py</code>. Three drawn sizes and three slope lengths; the contact ball is always 3 cm.
+  The chart has 8 states: press <b>Dodge</b> while the ball rolls to see the ABORT path and its HAND_LEFT_HOME stamp.</p>
   <div class="screen-outer"><canvas id="cv" width="1250" height="750" aria-label="Animated subject display preview"></canvas></div>
   <div class="caption" id="cap">home ring (-22.25, 10) cm · slope top (7.75, 10) cm · 30 cm track · phase: <span id="phname">—</span></div>
 </div>
@@ -76,6 +77,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2px 0}
   <div class="row">
     <button class="primary" id="btnRestart">Restart trial</button>
     <button id="btnPause" aria-pressed="false">Pause</button>
+    <button id="btnDodge" title="Move the hand out of the home ring">Dodge</button>
   </div>
   <hr>
   <fieldset><legend>Condition</legend>
@@ -146,7 +148,7 @@ function newTrial(){
   st={row, L:SPEED[sp], rd:SIZE[sz], sz, sp, phase:'WAIT_HOME', t:0, tPhase:0,
       delay:0.5+Math.random(), s:0, v:0, hx:0, hv:0, penPrev:0, inContact:false,
       tRel:null, tc0:null, tc1:null, vImp:null, Fpk:0, xMax:0, F:0, pen:0,
-      ringGreen:false, frameS:null, frameT:0, events:[]};
+      ringGreen:false, away:false, frameS:null, frameT:0, events:[]};
   ui.rN.textContent=P.seq?`${trialIdx%SEQ.length+1} / ${SEQ.length}`:'free';
   ui.rL.textContent=row+(row===1?' (std)':'');
   ui.rV.textContent=ui.rF.textContent=ui.rT.textContent=ui.rX.textContent='—';
@@ -165,16 +167,22 @@ function nextPhase(p){ st.phase=p; st.tPhase=0; }
 function stepPhysics(){
   st.t+=DT; st.tPhase+=DT;
   switch(st.phase){
-    case 'WAIT_HOME': if(st.tPhase>0.8){ st.ringGreen=true; nextPhase('HOLD'); } break;
-    case 'HOLD': if(st.tPhase>1.0){ nextPhase('RELEASE_WAIT'); } break;          // HoldTime 1000 ms
-    case 'RELEASE_WAIT': if(st.tPhase>st.delay){ st.tRel=st.t; stamp('BALL_RELEASE'); nextPhase('ROLLING'); } break;
-    case 'ROLLING': case 'IMPACT': case 'RINGDOWN': {
+    case 'WAIT_HOME':
+      if(st.away && st.tPhase>1.0){ st.away=false; st.tPhase=0; }              // hand comes back
+      if(!st.away && st.tPhase>0.8){ st.ringGreen=true; nextPhase('HOLD'); } break;
+    case 'HOLD':                                                                // HoldTime 1000 ms
+      if(st.away){ st.ringGreen=false; nextPhase('WAIT_HOME'); }
+      else if(st.tPhase>1.0){ nextPhase('RELEASE_WAIT'); } break;
+    case 'RELEASE_WAIT':
+      if(st.away){ st.ringGreen=false; nextPhase('WAIT_HOME'); }
+      else if(st.tPhase>st.delay){ st.tRel=st.t; stamp('BALL_RELEASE'); nextPhase('ROLLING'); } break;
+    case 'ROLLING': case 'ABORT': case 'IMPACT': case 'RINGDOWN': {
       // ball along the track: s from the slope top toward home (cm); v in m/s (+ toward home)
       let a = st.s < st.L ? (5/7)*G*Math.sin(THETA) : 0;
       if(st.v>1e-4) a-=CRR*G; else if(st.v<-1e-4) a+=CRR*G;
       // penalty contact against the hand disk, hand displaced away from the ball by hx (m)
       const gap=(DD - st.s)/100 + st.hx;                 // ball centre to hand centre (m)
-      const pen=(BALL_R+HAND_R)/100 - gap;
+      const pen = st.away ? -1 : (BALL_R+HAND_R)/100 - gap;   // a dodged hand is off the track
       let F=0;
       if(pen>0){
         const dpen=(pen-st.penPrev)/DT;
@@ -197,7 +205,10 @@ function stepPhysics(){
       } else if(st.phase==='RINGDOWN'){
         const settled = st.tPhase>0.3 && Math.abs(st.v)<0.02 && pen<=0;
         if(settled || st.tPhase>2.5){ ui.rX.textContent=(st.xMax*1000).toFixed(0)+' mm'; nextPhase('EndOfTrial'); }
-      } else if(st.phase==='ROLLING' && st.tPhase>10){ nextPhase('EndOfTrial'); }   // TrialTimeout 0 -> 10 s
+      } else if(st.phase==='ROLLING'){
+        if(st.away){ st.ringGreen=false; stamp('HAND_LEFT_HOME'); nextPhase('ABORT'); }   // entry stamp, logging still on
+        else if(st.tPhase>10){ nextPhase('EndOfTrial'); }                                 // TrialTimeout 0 -> 10 s, no event
+      } else if(st.phase==='ABORT' && st.tPhase>0.05){ nextPhase('EndOfTrial'); }          // after(50, e_clk)
       break; }
     case 'EndOfTrial': if(st.tPhase>1.0){ trialIdx++; newTrial(); } break;
   }
@@ -221,7 +232,7 @@ function draw(){
   for(let i=0;i<4;i++) bar(TOP[0]-L*i/4, TOP[0]-L*(i+1)/4, SEGC[i]);  // slope, lightest at the top
   { const [fx,fy]=toPx(foot,TOP[1]); cx.strokeStyle='#C8C8C8'; cx.lineWidth=3;
     cx.beginPath(); cx.moveTo(fx,fy-1.4*SY); cx.lineTo(fx,fy+1.4*SY); cx.stroke(); }
-  const hand=[HOME[0]-st.hx*100, HOME[1]];
+  const hand=[HOME[0]-st.hx*100, HOME[1]+(st.away?4.5:0)];        // dodge: hand lifts out of the ring
   circle(HOME[0],HOME[1],RING_R,null, st.ringGreen?'#2ECC71':'#ffffff',3);
   if(P.ghost) circle(hand[0],hand[1],HAND_R,null,'rgba(255,255,255,.45)',1.5,[6,6]);
   circle(hand[0],hand[1],0.5,'#fff');
@@ -267,6 +278,7 @@ $('cGhost').addEventListener('change',e=>P.ghost=e.target.checked);
 $('c60').addEventListener('change',e=>P.hz60=e.target.checked);
 $('cHapt').addEventListener('change',e=>P.hapt=e.target.checked);
 $('btnRestart').addEventListener('click',()=>newTrial());
+$('btnDodge').addEventListener('click',()=>{ if(st.phase!=='EndOfTrial'){ st.away=true; st.tPhase=Math.min(st.tPhase,0); } });
 $('btnPause').addEventListener('click',e=>{ paused=!paused;
   e.currentTarget.textContent=paused?'Resume':'Pause'; e.currentTarget.setAttribute('aria-pressed',paused); });
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){ paused=true; $('btnPause').textContent='Resume'; }

@@ -54,7 +54,7 @@ def approach_speed(L):
     return math.sqrt(max(v2, 0))
 
 
-def track(ax, L, ring_colour=C_RING, cursor=True):
+def track(ax, L, ring_colour=C_RING, cursor=True, hand_dy=0.0):
     """Draw the static scene exactly as the engine lays it out."""
     ax.set_facecolor("black")
     foot_x = TOP[0] + UX * L
@@ -71,7 +71,7 @@ def track(ax, L, ring_colour=C_RING, cursor=True):
     # home ring (hollow) and hand cursor
     ax.add_patch(Circle(HOME, RING_R, fill=False, ec=ring_colour, lw=2.2))
     if cursor:
-        ax.add_patch(Circle(HOME, 0.5, color="white"))
+        ax.add_patch(Circle((HOME[0], HOME[1] + hand_dy), 0.5, color="white"))
     ax.set_xlim(-32, 16); ax.set_ylim(1, 19); ax.set_aspect("equal")
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values():
@@ -95,25 +95,30 @@ OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "docs", "mockups")
 
 # ---- 1. storyboard of one trial (standard condition) -------------------------
 L0, R0 = SLOPE["normal"], DRAW["normal"]
-fig, axes = plt.subplots(3, 2, figsize=(11, 8.6), facecolor="#111")
-fig.subplots_adjust(wspace=0.05, hspace=0.32, left=0.03, right=0.97, top=0.9, bottom=0.03)
+fig, axes = plt.subplots(4, 2, figsize=(11, 11.2), facecolor="#111")
+fig.subplots_adjust(wspace=0.05, hspace=0.36, left=0.03, right=0.97, top=0.92, bottom=0.03)
+# (title, ring colour, ball path distance or None, contact flash, hand offset)
 steps = [
-    ("1  WAIT_HOME  (ring white until a hand rests inside it)", C_RING, None, False),
-    ("2  HOLD  (ring green; hold 1000 ms, then a random 500 to 1500 ms delay)", C_RING_IN, None, False),
-    ("3  RELEASE_WAIT  (ball parked at the slope top)", C_RING_IN, 0.0, False),
-    ("4  ROLLING  (accelerates on the slope, coasts on the flat; hand must stay)", C_RING_IN, L0 + 4.0, False),
-    ("5  IMPACT  (contact force on the hand, ball flashes white)", C_RING_IN, S_CONTACT, True),
-    ("6  RINGDOWN  (ball rebounds and settles, then EndOfTrial, next row)", C_RING_IN, S_CONTACT - 7.0, False),
+    ("1  WAIT_HOME  (ring white until a hand rests inside it)", C_RING, None, False, 0.0),
+    ("2  HOLD  (ring green; hold 1000 ms)", C_RING_IN, None, False, 0.0),
+    ("3  RELEASE_WAIT  (ball parked at the slope top; random 500 to 1500 ms)", C_RING_IN, 0.0, False, 0.0),
+    ("4  ROLLING  (accelerates on the slope, coasts on the flat; hand must stay)", C_RING_IN, L0 + 4.0, False, 0.0),
+    ("5  IMPACT  (first contact: CONTACT_START; force on the hand, ball flashes)", C_RING_IN, S_CONTACT, True, 0.0),
+    ("6  RINGDOWN  (CONTACT_END; ball rebounds and settles, or 2.5 s cap)", C_RING_IN, S_CONTACT - 7.0, False, 0.0),
+    ("7  ABORT  (hand left home during ROLLING: HAND_LEFT_HOME, 50 ms, trial ends)", C_RING, L0 + 4.0, False, 4.5),
+    ("8  EndOfTrial  (ball hidden, logging off, 1 s, then the next TP row)", C_RING, None, False, 0.0),
 ]
-for ax, (title, rc, s, hit) in zip(axes.flat, steps):
-    track(ax, L0, rc)
+for ax, (title, rc, s, hit, hdy) in zip(axes.flat, steps):
+    track(ax, L0, rc, hand_dy=hdy)
     if s is not None:
         ball(ax, s, R0, hit)
     ax.set_title(title, color="#ddd", fontsize=9.5, loc="left", pad=5)
 axes[2, 1].annotate("", xy=(TOP[0] + UX * (S_CONTACT - 7.0) + 4, TOP[1] - 3.8),
                     xytext=(TOP[0] + UX * S_CONTACT - 2, TOP[1] - 3.8),
                     arrowprops=dict(arrowstyle="->", color="#aaa"))
-fig.suptitle("spidar_v1 trial storyboard (standard condition: drawn radius 3 cm, slope 15 cm)\n"
+axes[3, 0].annotate("", xy=(HOME[0], HOME[1] + 3.6), xytext=(HOME[0], HOME[1] + 1.2),
+                    arrowprops=dict(arrowstyle="->", color="#aaa"))
+fig.suptitle("spidar_v1 trial storyboard, 8 chart states (standard condition: drawn radius 3 cm, slope 15 cm)\n"
              "Subject display, top-down; ball starts right and rolls left into the resting hand",
              color="#eee", fontsize=11)
 out1 = os.path.join(OUT_DIR, "spidar_storyboard.png")
