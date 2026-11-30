@@ -21,6 +21,27 @@
     Trial timeouts do not re-queue (no error event).
   - Requires the 2026-11-27 build on the robot (DrawRadius col 13 +
     ABORT/repeat_trial chart).
+- **spidar_v2.dtp** — spidar_v1 plus the two SPIDAR features the student ran
+  manually. **Generated — do not hand edit**; run
+  `py -3.12 -I protocols/make_spidar_v2.py` after changing `make_spidar_v2.py`.
+  Same seed as v1 → identical 90-trial sequence (45 standard+test pairs).
+  Additions:
+  - **Occluder**: `OccludeDist` (Load col 14) = `SlopeLength`, so the ball
+    vanishes the moment it exits the slope — the drawn equivalent of the
+    paper taped over the SPIDAR screen. The hiding point is protocol data:
+    edit the column and regenerate, no rebuild needed. 0 disables it.
+  - **2AFC question**: `AskQuestion` (TP col 8) = 1 on test TPs only, so
+    after the second ball of each pair the task asks which ball felt
+    heavier. Two response zones (Target Table rows 3 = FIRST, 4 = SECOND —
+    the chart hardcodes rows 3/4) drawn with digits 1/2; dwell 700 ms to
+    answer. Events: QUESTION_ON, RESPONSE_FIRST/SECOND, RESPONSE_NONE
+    (20 s timeout, marked error, not re-queued).
+  - Repeat caveat: a re-queued (dodged) test trial runs at block end
+    unpaired, so its 2AFC answer compares against whatever ran before it —
+    exclude repeats from the comparison analysis, or set
+    `use_repeat_trial_flag` to 0 and regenerate.
+  - Requires the 2026-11-30 build (QUESTION chart, 14-col Load table,
+    8-col TP table).
 
 Improvements over the original SPIDAR implementation, for the record:
 automatic condition sequencing (vs. manually enabling spheres), anticipation

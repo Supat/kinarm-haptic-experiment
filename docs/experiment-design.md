@@ -126,10 +126,27 @@ See `sim/out/peak_force_map.png` and `sim/out/impact_timeseries.png`.
       -> RINGDOWN  when pen <= 0, event CONTACT_END (once; no way back)
     RINGDOWN       ball rings down / bounces freely, no further events
       -> END       settled (>=300 ms after contact end, |v| < v_stop, pen <= 0)
-                   or hard 2.5 s cap
+                   or hard 2.5 s cap — or, when the TP's AskQuestion = 1,
+      -> QUESTION  same settle/cap conditions, higher-priority twin transitions
+    QUESTION       (ADDED 2026-11-30) phase 3, ENTRY stamps QUESTION_ON; the
+                   2AFC "which ball felt heavier?" display (zones = Target
+                   Table rows 3 FIRST / 4 SECOND, drawn by Ball_Engine with
+                   digits 1/2, green while the hand is inside)
+      -> DWELL_*   while the hand is in a zone; leaving returns to QUESTION
+                   (the 700 ms dwell is continuous time-in-zone)
+      -> RESP_*    after 700 ms dwell: ENTRY stamps RESPONSE_FIRST/SECOND,
+                   50 ms, then -> END (same entry-stamp race rule as ABORT)
+      -> RESP_NONE after 20 s without a confirmed answer: RESPONSE_NONE
+                   (error; NOT re-queued), 50 ms, then -> END
     Trial timeout: ROLLING -> END directly (no event).
 
-Event codes to log: BALL_RELEASE, CONTACT_START, CONTACT_END, TRIAL_END, HAND_LEFT_HOME.
+The ball is hidden once its travel reaches OccludeDist (Load col 14; v2
+protocols set it to SlopeLength = hidden from slope exit) — the drawn
+version of the paper the SPIDAR experimenter taped over the screen. Physics,
+forces and events are unaffected; impact happens unseen.
+
+Event codes to log: BALL_RELEASE, CONTACT_START, CONTACT_END, TRIAL_END, HAND_LEFT_HOME,
+QUESTION_ON, RESPONSE_FIRST, RESPONSE_SECOND, RESPONSE_NONE.
 Also log as analog channels: ball x, y, vx, vy, pen, commanded Fx, Fy, so the impact can
 be reconstructed offline alongside the 1 kHz kinematics.
 

@@ -4,8 +4,9 @@
 implementing the full experiment (built 2026-11-24, after the smoke test of the
 parameter tables passed at the lab):
 
-- **Trial_Control chart** (8 states, 13 transitions): WAIT_HOME -> HOLD ->
-  RELEASE_WAIT -> ROLLING -> IMPACT -> RINGDOWN -> EndOfTrial, plus ABORT.
+- **Trial_Control chart** (14 states, 25 transitions): WAIT_HOME -> HOLD ->
+  RELEASE_WAIT -> ROLLING -> IMPACT -> RINGDOWN -> EndOfTrial, plus ABORT
+  and the question subgraph (below).
   Hand must stay in the home target until impact: leaving during ROLLING
   enters ABORT, whose entry stamps the HAND_LEFT_HOME error event, raises
   the repeat_trial output (-> GUI Control's Repeat_Trial_Flag inport, so
@@ -21,7 +22,16 @@ parameter tables passed at the lab):
   TrialTimeout (0 means 10 s); RINGDOWN ends when settled (>=300 ms after
   contact end, |v| < 2 cm/s, no contact) or a hard 2.5 s cap; a contact
   that never releases caps at 2.5 s in IMPACT and routes through RINGDOWN
-  (race-free CONTACT_END). Gotcha: the chart is C action language -
+  (race-free CONTACT_END). **Question subgraph** (2026-11-30): when the TP's
+  AskQuestion column is 1 (ask_fb, read by Ball_Engine like the other TP
+  columns), RINGDOWN's exits divert to QUESTION (phase 3, stamps
+  QUESTION_ON) instead of EndOfTrial. The subject dwells 700 ms in response
+  zone row 3 (FIRST) or 4 (SECOND) — rows hardcoded in the chart, drawn by
+  Ball_Engine — via DWELL_FIRST/SECOND; leaving a zone returns to QUESTION
+  and restarts the dwell. RESP_FIRST/SECOND/NONE stamp
+  RESPONSE_FIRST/SECOND/NONE on state ENTRY and hold 50 ms before
+  EndOfTrial (same race rule as ABORT); RESP_NONE fires after 20 s without
+  a confirmed answer (error event, no re-queue). Gotcha: the chart is C action language -
   if-statements in state actions are a tlc_c parse error, so conditional
   event logic must be states or transition actions.
 - **Ball_Engine** (MATLAB Function, source `ball_engine_eml.m`, 1 kHz):
@@ -33,7 +43,13 @@ parameter tables passed at the lab):
   Load row falls back to safe defaults with **HapticsOn=0** (visual only).
   **DrawRadius** (Load col 13) draws the ball at a different size than the
   contact radius (0 = draw at BallRadius) — visuo-haptic decoupling for the
-  SPIDAR port; physics always uses BallRadius. The established visual design
+  SPIDAR port; physics always uses BallRadius. **OccludeDist** (Load col 14)
+  hides the ball (and highlight) once its travel reaches that distance from
+  the slope top (0 = never) — the drawn version of SPIDAR's paper occluder;
+  physics and events are unaffected, contact simply happens unseen. During
+  phase 3 Ball_Engine draws the two question zones (Target Table rows 3/4,
+  VisRadius column = drawn size) with bar-segment digits 1 and 2, green
+  while the hand is inside. The established visual design
   (gradient slope, run-out, foot tick, green-when-home ring, yellow ball +
   highlight, white contact flash) is unchanged.
 - **Forces** go out through BOTH loads chains so the task runs on either
@@ -42,8 +58,9 @@ parameter tables passed at the lab):
   **the lab's robot**; force limit 30 N, 500 ms ramps) and `hand_forces ->
   Forces_to_Torques -> KINARM_Apply_Loads` (Exoskeleton; 12 Nm, 500 ms).
 - **Events** (defined in the PTD events tab): BALL_RELEASE, CONTACT_START,
-  CONTACT_END, HAND_LEFT_HOME (error). **Analog channels** logged per trial:
-  ball x, y, v, pen, Fx, Fy, phase, s.
+  CONTACT_END, HAND_LEFT_HOME (error), QUESTION_ON, RESPONSE_FIRST,
+  RESPONSE_SECOND, RESPONSE_NONE (error). **Analog channels** logged per
+  trial: ball x, y, v, pen, Fx, Fy, phase, s (phase 3 = question period).
 
 Scripts, in build order (all rerunnable; run from `task/`):
 `build_task_model.m` (original skeleton — retired), then

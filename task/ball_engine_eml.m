@@ -1,8 +1,9 @@
-function [vcodes, hand_forces, ball_log, pen_out, speed_out, delay_ms, timeout_ms] = ball_engine(phase, home_row, ball_row, load_row, KINdata, Load_Table, Target_Table, Task_Wide, TP_Table, tp_row, seed, hand_in) %#codegen
+function [vcodes, hand_forces, ball_log, pen_out, speed_out, delay_ms, timeout_ms, ask_q] = ball_engine(phase, home_row, ball_row, load_row, KINdata, Load_Table, Target_Table, Task_Wide, TP_Table, tp_row, seed, hand_in) %#codegen
 %BALL_ENGINE Ball physics, penalty contact force, and ball/slope VCODEs.
 %
 % Runs every 1 ms. The Trial_Control chart sequences the trial and sets:
-%   phase 0 = no ball (reset), 1 = ball parked at slope top, 2 = physics live.
+%   phase 0 = no ball (reset), 1 = ball parked at slope top, 2 = physics live,
+%   3 = 2AFC question (no ball, no forces; response zones drawn instead).
 % The ball is constrained to the line from the slope top (Target Table row
 % ball_row) toward the home target (row home_row): gravity component
 % (5/7)*g*sin(theta) acts along it while the path distance s < SlopeLength,
@@ -44,8 +45,12 @@ end
 if delay_ms < 0; delay_ms = 0; end
 timeout_ms = TP_Table(tr, 7);
 if timeout_ms <= 0; timeout_ms = 10000; end
+% AskQuestion TP column (8): 1 = chart enters QUESTION after RINGDOWN.
+% Old 7-column protocols read 0 here -> question never shown.
+ask_q = 0;
+if TP_Table(tr, 8) > 0.5; ask_q = 1; end
 
-vcodes      = zeros(9, 70);
+vcodes      = zeros(17, 70);
 hand_forces = zeros(4, 1);
 
 % ---- parameters ------------------------------------------------------------
@@ -65,6 +70,9 @@ hapt   = Load_Table(lr, 10);
 tamp   = Load_Table(lr, 11);
 tfreq  = Load_Table(lr, 12);
 rdraw  = Load_Table(lr, 13) * 0.01;   % drawn radius; 0 -> same as physics
+occl   = Load_Table(lr, 14) * 0.01;   % ball hidden once s >= occl; 0 = never
+                                      % (SPIDAR paper occluder; v2 protocols
+                                      % set it to SlopeLength = hide at exit)
 
 % Defaults so an all-zero Load row stays safe and visible
 if m_b <= 0;    m_b = 0.2;     end
@@ -98,8 +106,9 @@ hpy = [KINdata(1, 24) KINdata(2, 24)];
 
 % ---- physics ----------------------------------------------------------------
 Fxh = [0 0]; Fyh = [0 0]; pen = 0;
-if phase < 1.5
+if phase < 1.5 || phase > 2.5
     % phase 0: hidden/reset. phase 1: parked at slope top.
+    % phase 3: question - no ball, no physics, no forces.
     s = 0; v = 0;
     prev_pen = [0 0]; have_contact = [0 0]; t_contact = [1e9 1e9];
 else
@@ -170,7 +179,12 @@ Fy = Fyh(1) + Fyh(2);
 % suppressed in the protocol via VisRadius = 0 (LogRadius still defines the
 % logical zone and this ring's radius).
 show = 0;
-if phase > 0.5; show = 1; end
+if phase > 0.5 && phase < 2.5; show = 1; end
+% Occluder: once travel reaches occl the ball (and highlight) vanish, like
+% the paper the SPIDAR experimenter taped over the screen. Contact still
+% happens unseen; the flash colours become irrelevant while hidden.
+bshow = show;
+if occl > 0 && s >= occl; bshow = 0; end
 
 ringr = Target_Table(hr, 4) * 0.01;
 if ringr <= 0; ringr = 0.015; end
@@ -241,7 +255,7 @@ if pen > 0
     hilc  = 16113824;              % 0xF5E0A0 pale yellow highlight
 end
 vcodes(8, 1)  = 1;                 % ball (drawn radius; physics stays r_b)
-vcodes(8, 2)  = show;
+vcodes(8, 2)  = bshow;
 vcodes(8, 3)  = bx;
 vcodes(8, 4)  = by;
 vcodes(8, 5)  = ballc;
@@ -251,7 +265,7 @@ vcodes(8, 9)  = 100;
 vcodes(8, 10) = rdraw;
 
 vcodes(9, 1)  = 1;                 % highlight, upper-left of the ball centre
-vcodes(9, 2)  = show;
+vcodes(9, 2)  = bshow;
 vcodes(9, 3)  = bx - 0.35 * rdraw;
 vcodes(9, 4)  = by + 0.35 * rdraw;
 vcodes(9, 5)  = hilc;
@@ -263,6 +277,60 @@ vcodes(9, 10) = 0.3 * rdraw;
 if s > dd + 0.6
     vcodes(8, 2) = 0;              % rolled far out of the scene
     vcodes(9, 2) = 0;
+end
+
+% ---- question display (phase 3): "which ball felt heavier?" -----------------
+% Rows 10-17: two dwell-select zones at Target Table rows 3 (FIRST) and 4
+% (SECOND) with the digits 1 and 2 drawn inside as bar segments. A zone goes
+% green while the hand is inside it (dwell progress is in the chart). The
+% chart's zone rows are hardcoded to 3/4 to match.
+qshow = 0;
+if phase > 2.5; qshow = 1; end
+
+z1x = Target_Table(3, 1) * 0.01;  z1y = Target_Table(3, 2) * 0.01;
+z2x = Target_Table(4, 1) * 0.01;  z2y = Target_Table(4, 2) * 0.01;
+zr  = Target_Table(3, 3) * 0.01;          % drawn radius (VisRadius col)
+if zr <= 0; zr = 0.025; end
+
+zf1 = 3158064; zf2 = 3158064;             % 0x303030 idle fill
+if hand_in(3) > 0.5; zf1 = 3066993; end   % 0x2ECC71 while hand inside
+if hand_in(4) > 0.5; zf2 = 3066993; end
+
+for q = 1:2
+    if q == 1; qx = z1x; qy = z1y; qf = zf1; else qx = z2x; qy = z2y; qf = zf2; end
+    vcodes(9+q, 1)  = 1;                  % zone circle, white outline
+    vcodes(9+q, 2)  = qshow;
+    vcodes(9+q, 3)  = qx;
+    vcodes(9+q, 4)  = qy;
+    vcodes(9+q, 5)  = qf;
+    vcodes(9+q, 6)  = 16777215;
+    vcodes(9+q, 7)  = 0.002;
+    vcodes(9+q, 9)  = 100;
+    vcodes(9+q, 10) = zr;
+end
+
+dh  = 0.014;                              % digit half-height
+dwd = 0.008;                              % digit half-width
+dbw = 0.0035;                             % digit bar width
+dc  = 16777215;                           % white
+% digit "1" in zone 1: a single vertical bar
+vcodes(12, 1)  = 4;  vcodes(12, 2) = qshow;
+vcodes(12, 3)  = z1x;        vcodes(12, 4)  = z1y - dh;
+vcodes(12, 5)  = dc;         vcodes(12, 6)  = dc;
+vcodes(12, 7)  = dbw;        vcodes(12, 9)  = 100;
+vcodes(12, 10) = 0;          vcodes(12, 11) = 2 * dh;
+% digit "2" in zone 2: top, upper-right, middle, lower-left, bottom bars
+d2 = [ -dwd,  dh,  2*dwd,     0;
+        dwd,  dh,      0,   -dh;
+       -dwd,   0,  2*dwd,     0;
+       -dwd,   0,      0,   -dh;
+       -dwd, -dh,  2*dwd,     0];
+for q = 1:5
+    vcodes(12+q, 1)  = 4;  vcodes(12+q, 2) = qshow;
+    vcodes(12+q, 3)  = z2x + d2(q, 1);  vcodes(12+q, 4)  = z2y + d2(q, 2);
+    vcodes(12+q, 5)  = dc;              vcodes(12+q, 6)  = dc;
+    vcodes(12+q, 7)  = dbw;             vcodes(12+q, 9)  = 100;
+    vcodes(12+q, 10) = d2(q, 3);        vcodes(12+q, 11) = d2(q, 4);
 end
 
 ball_log  = [bx; by; v; pen; Fx; Fy; phase; s];

@@ -3,8 +3,8 @@ function build_trial_logic()
 %
 % Replaces the placeholder two-state chart with the trial state machine
 % (WAIT_HOME -> HOLD -> RELEASE_WAIT -> ROLLING -> IMPACT -> RINGDOWN ->
-% EndOfTrial; hand-left-home and timeout aborts are transition actions),
-% adds the Ball_Engine
+% [QUESTION -> dwell/response states when the TP asks] -> EndOfTrial, plus
+% the ABORT error path), adds the Ball_Engine
 % MATLAB Function block (physics + penalty contact + ball/slope VCODEs, source
 % in ball_engine_eml.m), the Forces_to_Torques -> KINARM_Apply_Loads chain
 % (Exoskeleton), event-code and analog logging, and rewires the model.
@@ -120,7 +120,7 @@ for i = 1:numel(dlg_in), fprintf('  %d: %s\n', i, dlg_in{i}); end
 
 %% 2. Remove custom blocks from a previous run (rerunnability)
 for b = {'Ball_Engine', 'Forces_to_Torques', 'KINARM_Apply_Loads', ...
-         'UD_pen', 'UD_speed', 'UD_delay', 'UD_timeout', 'UD_hand', ...
+         'UD_pen', 'UD_speed', 'UD_delay', 'UD_timeout', 'UD_hand', 'UD_ask', ...
          'KINARM_HandInTarget2', 'HIT_any', ...
          'From_KINdata', 'From_LoadTable', 'From_TargetTable', ...
          'From_TaskWide', 'From_TPTable', 'From_TPRow', 'From_Seed', ...
@@ -142,7 +142,7 @@ for obj = ch.find('-isa', 'Stateflow.State')'
 end
 
 % data: keep Trial_Protocol/HandInTarget/TimeInterval + outputs, add the rest
-addin = {'pen_fb', 'speed_fb', 'delay_fb', 'timeout_fb'};
+addin = {'pen_fb', 'speed_fb', 'delay_fb', 'timeout_fb', 'ask_fb'};
 for i = 1:numel(addin)
     if isempty(ch.find('-isa', 'Stateflow.Data', 'Name', addin{i}))
         d = Stateflow.Data(ch); d.Name = addin{i}; d.Scope = 'Input';
@@ -160,6 +160,7 @@ end
 
 % states ---------------------------------------------------------------------
 W = 300; H = 130; X1 = 40; X2 = 420; X3 = 800; Y1 = 40; Y2 = 240; Y3 = 440; Y4 = 640;
+Y5 = 840; Y6 = 1040;
 
 sWait = mkstate(ch, [X1 Y1 W H], sprintf(['WAIT_HOME\nentry:\n' ...
     'logging_enable = 1;\n' ...
@@ -210,6 +211,28 @@ sImp = mkstate(ch, [X3 Y3 W H], sprintf(['IMPACT\nentry:\n' ...
 sRing = mkstate(ch, [X2 Y3 W H], sprintf(['RINGDOWN\nentry:\n' ...
     'event_code = E_CONTACT_END;']));
 
+% 2AFC comparison question (SPIDAR: "which ball felt heavier?"), entered
+% from RINGDOWN only when the TP's AskQuestion column is 1 (ask_fb, computed
+% in Ball_Engine like the other TP reads). The subject moves the hand into
+% one of two response zones - Target Table rows 3 (FIRST) and 4 (SECOND),
+% hardcoded here and drawn by Ball_Engine during phase 3 - and dwells 700 ms
+% to confirm. Response events are stamped by the RESP_* state ENTRIES with a
+% 50 ms dwell before EndOfTrial: stamping on a transition into EndOfTrial
+% races the same-tick logging-off (proven twice: CONTACT_END 2026-11-26,
+% HAND_LEFT_HOME 2026-11-27). The dwell timers live in the chart (after()
+% restarts on every DWELL_* entry), so no engine support is needed.
+sQ = mkstate(ch, [X2 Y5 W H], sprintf(['QUESTION\nentry:\n' ...
+    'phase = 3;\n' ...
+    'event_code = E_QUESTION_ON;']));
+sD1 = mkstate(ch, [X3 Y5 W H], 'DWELL_FIRST');
+sD2 = mkstate(ch, [X2 Y6 W H], 'DWELL_SECOND');
+sR1 = mkstate(ch, [X3 Y4 W H], sprintf(['RESP_FIRST\nentry:\n' ...
+    'event_code = E_RESPONSE_FIRST;']));
+sR2 = mkstate(ch, [X1 Y6 W H], sprintf(['RESP_SECOND\nentry:\n' ...
+    'event_code = E_RESPONSE_SECOND;']));
+sRn = mkstate(ch, [X1 Y5 W H], sprintf(['RESP_NONE\nentry:\n' ...
+    'event_code = E_RESPONSE_NONE;']));
+
 sEnd = mkstate(ch, [X1 Y4 W H], sprintf(['EndOfTrial\nentry:\n' ...
     'logging_enable = 0;\n' ...
     'target_state = 0;\n' ...
@@ -240,15 +263,37 @@ mktrans(ch, sImp, sRing, '[pen_fb <= 0]', 1);
 % swallowed, same race). RINGDOWN's own exits then end the trial.
 tCp = mktrans(ch, sImp, sRing, 'after(2500, e_clk)', 2);
 % Settled: >=300 ms after the first contact ended, ball slow and out of
-% contact; or a hard 2.5 s cap after the first contact ended.
+% contact; or a hard 2.5 s cap after the first contact ended. Each exit has
+% an ask_fb>0.5 twin into QUESTION at higher priority, so question TPs take
+% the detour and plain TPs fall through to EndOfTrial unchanged.
+tQs = mktrans(ch, sRing, sQ, ['after(300, e_clk)' ...
+    '[speed_fb < 0.02 && pen_fb <= 0 && ask_fb > 0.5]'], 1);
 tSe = mktrans(ch, sRing, sEnd, ['after(300, e_clk)' ...
-    '[speed_fb < 0.02 && pen_fb <= 0]'], 1);
-tCa = mktrans(ch, sRing, sEnd, 'after(2500, e_clk)', 2);
+    '[speed_fb < 0.02 && pen_fb <= 0]'], 2);
+tQc = mktrans(ch, sRing, sQ, 'after(2500, e_clk)[ask_fb > 0.5]', 3);
+tCa = mktrans(ch, sRing, sEnd, 'after(2500, e_clk)', 4);
+% Question: enter a dwell state while the hand is in a zone; leaving the
+% zone returns to QUESTION (after() restarts on re-entry, so the 700 ms
+% dwell is continuous time-in-zone). 20 s with no confirmed answer ->
+% RESP_NONE (error event, no re-queue - excluded in analysis).
+mktrans(ch, sQ, sD1, '[HandInTarget[3] == 1]', 1);
+mktrans(ch, sQ, sD2, '[HandInTarget[4] == 1]', 2);
+tQn = mktrans(ch, sQ, sRn, 'after(20000, e_clk)', 3);
+tD1o = mktrans(ch, sD1, sQ, '[HandInTarget[3] == 0]', 1);
+mktrans(ch, sD1, sR1, 'after(700, e_clk)', 2);
+tD2o = mktrans(ch, sD2, sQ, '[HandInTarget[4] == 0]', 1);
+mktrans(ch, sD2, sR2, 'after(700, e_clk)', 2);
+tR1 = mktrans(ch, sR1, sEnd, 'after(50, e_clk)', 1);
+tR2 = mktrans(ch, sR2, sEnd, 'after(50, e_clk)', 1);
+tRn = mktrans(ch, sRn, sEnd, 'after(50, e_clk)', 1);
 mktrans(ch, sEnd,  sWait,  'after(1000, e_clk)', 1);
 % Spread the End-bound labels so the render stays readable (the
 % auto-placed positions pile up mid-chart). Cosmetic only.
 for lp = {{tAb, [430 260]}, {tAe, [210 480]}, {tTo, [60 404]}, ...
-          {tSe, [150 545]}, {tCa, [150 585]}, {tCp, [740 600]}}
+          {tSe, [150 545]}, {tCa, [150 585]}, {tCp, [740 600]}, ...
+          {tQs, [575 660]}, {tQc, [575 745]}, {tQn, [355 810]}, ...
+          {tD1o, [745 1010]}, {tD2o, [430 1010]}, ...
+          {tR1, [600 620]}, {tR2, [60 1010]}, {tRn, [60 810]}}
     try
         p = lp{1}{1}.LabelPosition;
         lp{1}{1}.LabelPosition = [lp{1}{2} p(3) p(4)];
@@ -303,6 +348,8 @@ add_block('built-in/UnitDelay', [name '/UD_delay'], 'SampleTime', '0.001', ...
     'Position', [620 660 660 690]);
 add_block('built-in/UnitDelay', [name '/UD_timeout'], 'SampleTime', '0.001', ...
     'Position', [620 710 660 740]);
+add_block('built-in/UnitDelay', [name '/UD_ask'], 'SampleTime', '0.001', ...
+    'Position', [620 810 660 840]);
 % hand_in goes through a 1 kHz UnitDelay: keeps Ball_Engine's inherited rate
 % at 0.001 s (wired straight from HandInTarget it inherits the 0.0005 s base
 % rate and the physics dt breaks).
@@ -363,6 +410,8 @@ add_line(name, udp.Outport(1),  chrt.Inport(3),  AL{:});  % pen_fb (1 ms delay)
 add_line(name, uds.Outport(1),  chrt.Inport(4),  AL{:});  % speed_fb
 add_line(name, udd.Outport(1),  chrt.Inport(5),  AL{:});  % delay_fb
 add_line(name, udt.Outport(1),  chrt.Inport(6),  AL{:});  % timeout_fb
+uda = get_param([name '/UD_ask'], 'PortHandles');
+add_line(name, uda.Outport(1),  chrt.Inport(7),  AL{:});  % ask_fb
 
 add_line(name, chrt.Outport(1), dlog.Inport(1),  AL{:});  % logging_enable
 add_line(name, chrt.Outport(2), shw.Inport(1),   AL{:});  % target_row
@@ -399,6 +448,7 @@ add_line(name, eml.Outport(4),  udp.Inport(1),   AL{:});  % pen -> delay -> char
 add_line(name, eml.Outport(5),  uds.Inport(1),   AL{:});  % speed -> delay -> chart
 add_line(name, eml.Outport(6),  udd.Inport(1),   AL{:});  % release delay (ms)
 add_line(name, eml.Outport(7),  udt.Inport(1),   AL{:});  % trial timeout (ms)
+add_line(name, eml.Outport(8),  uda.Inport(1),   AL{:});  % AskQuestion (TP col 8)
 
 %% 6. Save
 save_system(name);
