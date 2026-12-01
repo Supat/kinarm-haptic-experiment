@@ -50,6 +50,21 @@
     `use_repeat_trial_flag` to 0 and regenerate.
   - Requires the 2026-11-30 build (QUESTION chart, 14-col Load table,
     8-col TP table).
+- **spidar_v3.dtp** — psychometric version. **Generated — do not hand
+  edit**; run `py -3.12 -I protocols/make_spidar_v3.py`. The v2 pilot
+  (2026-12-01) saturated: the three SPIDAR speeds are ±30 % around the
+  standard, so every off-standard cell was 0 %/100 % and no PSE or slope
+  is resolvable. v3 keeps the v2 machinery (20 cm occluder edge, 2AFC
+  question, standard before every test, same track and sizes) and swaps
+  the speed axis for a 5-step ladder bracketing the standard:
+  SlopeLength 11.2/12.9/15.0/16.8/18.9 cm → 0.80/0.86/0.93/0.98/1.04 m/s
+  at contact. The middle rung is the standard's own 15.0 cm, so that pair
+  is physically identical and its answer rate measures pure response bias
+  (time-order error), common to all sizes. 15 test conditions (5 speeds ×
+  3 sizes, TPs 2–16) × 6 reps = 90 pairs = 180 trials; lower REPS or drop
+  a size in the generator for a shorter session. All slopes stay below
+  the 20 cm occluder edge. Same build requirement as v2; the 2026-12-01
+  occluder-latch build is recommended.
 
 Improvements over the original SPIDAR implementation, for the record:
 automatic condition sequencing (vs. manually enabling spheres), anticipation
