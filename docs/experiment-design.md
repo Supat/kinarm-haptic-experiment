@@ -141,9 +141,11 @@ See `sim/out/peak_force_map.png` and `sim/out/impact_timeseries.png`.
     Trial timeout: ROLLING -> END directly (no event).
 
 The ball is hidden once its travel reaches OccludeDist (Load col 14; v2
-protocols set it to SlopeLength = hidden from slope exit) — the drawn
-version of the paper the SPIDAR experimenter taped over the screen. Physics,
-forces and events are unaffected; impact happens unseen.
+protocols set a fixed 20 cm for all conditions — the same occluder edge
+every trial, like the paper the SPIDAR experimenter taped over the screen;
+the ball reaches it at visibly different speeds and the final ~44–66 ms
+plus the impact are unseen). Physics, forces and events are unaffected;
+impact happens unseen.
 
 Event codes to log: BALL_RELEASE, CONTACT_START, CONTACT_END, TRIAL_END, HAND_LEFT_HOME,
 QUESTION_ON, RESPONSE_FIRST, RESPONSE_SECOND, RESPONSE_NONE.

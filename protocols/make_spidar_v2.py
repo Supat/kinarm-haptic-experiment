@@ -4,9 +4,16 @@ the student ran manually: the impact occluder and the per-pair question.
 Same design and SAME SEED as spidar_v1 (one physical ball; conditions vary
 only DrawRadius and SlopeLength; standard before every test trial; 45 pairs),
 plus:
-  - OccludeDist (Load col 14) = SlopeLength: the ball disappears the moment
-    it exits the slope, like the paper the student taped over the screen.
-    Timing is protocol data - change these values and regenerate, no rebuild.
+  - OccludeDist (Load col 14) = 20 cm for ALL conditions: a fixed "paper on
+    the screen" occluder edge, like the student's. The ball vanishes at the
+    same spot every trial (no positional cue to the condition) and arrives
+    there at visibly different speeds (0.76/0.93/1.07 m/s); the final
+    ~66/54/44 ms (low/normal/high) and the impact itself are unseen - the
+    natural covariation a physical occluder produces. Contact is at
+    s = 25 cm, so values must stay below 25 to hide anything; values
+    <= 15 would make normal and high visually identical (same angle, so
+    trajectories only diverge past the shorter slope's foot). Timing is
+    protocol data - change the value and regenerate, no rebuild.
   - AskQuestion (TP col 8) = 1 on test TPs only: after the SECOND ball of
     each pair the task shows the 2AFC question (which ball felt heavier).
     Response zones are Target Table rows 3 (FIRST) and 4 (SECOND) - the
@@ -30,7 +37,8 @@ SEED = 20261126   # same seed as spidar_v1 -> identical trial sequence
 # Load columns: BallMass BallRadius SlopeAngle SlopeLength FlatLength RollRes
 #               Kc Bc Fmax HapticsOn TransientAmp TransientFreq DrawRadius
 #               OccludeDist
-BASE = [0.2, 3.0, 25.0, None, 10.0, 0.01, 2000.0, 10.0, 20.0, 1, 0.0, 150.0, None, None]
+OCCLUDE = 20.0    # fixed occluder edge (cm from slope top), all conditions
+BASE = [0.2, 3.0, 25.0, None, 10.0, 0.01, 2000.0, 10.0, 20.0, 1, 0.0, 150.0, None, OCCLUDE]
 SPEED = {"low": 10.0, "normal": 15.0, "high": 25.0}     # SlopeLength (cm)
 SIZE = {"small": 2.1, "normal": 3.0, "big": 4.2}        # DrawRadius (cm)
 
@@ -43,7 +51,6 @@ def load_row(size, speed):
     r = BASE[:]
     r[3] = SPEED[speed]
     r[12] = SIZE[size]
-    r[13] = SPEED[speed]      # occluder at the slope foot: hide at slope exit
     return r
 
 loadtable = [load_row("normal", "normal")]              # row 1 = standard
@@ -108,13 +115,14 @@ parts.append(tag("data_rate", "1000"))
 parts.append(tag("description", repr(
     "SPIDAR port v2: v1 design (3 drawn sizes x 3 approach speeds, constant "
     "contact physics, standard before every test; seed %d, %d reps, %d trials) "
-    "plus ball occluded at slope exit and a 2AFC heaviness question after "
+    "plus a fixed occluder edge at 20 cm (ball and impact hidden, same spot "
+    "every trial) and a 2AFC heaviness question after "
     "each pair" % (SEED, REPS, len(seq)))))
 parts.append(tag("feedback_mode", "3"))
 parts.append(tag("gaze_feedback_mode", "0"))
 parts.append(tag("instructions", "''"))
 parts.append(tag("instructions_default", "u''"))
-parts.append(tag("last_modified", "'2026-11-30  09:00 PM'"))
+parts.append(tag("last_modified", "'2026-12-01  09:00 AM'"))
 parts.append(tag("loadtable", repr(loadtable)))
 parts.append(tag("loadtable_defs", repr(loadtable_defs)))
 parts.append(tag("name", "'spidar_v2'"))

@@ -26,10 +26,16 @@
   `py -3.12 -I protocols/make_spidar_v2.py` after changing `make_spidar_v2.py`.
   Same seed as v1 → identical 90-trial sequence (45 standard+test pairs).
   Additions:
-  - **Occluder**: `OccludeDist` (Load col 14) = `SlopeLength`, so the ball
-    vanishes the moment it exits the slope — the drawn equivalent of the
-    paper taped over the SPIDAR screen. The hiding point is protocol data:
-    edit the column and regenerate, no rebuild needed. 0 disables it.
+  - **Occluder**: `OccludeDist` (Load col 14) = 20 cm for all conditions —
+    a fixed occluder edge, the drawn equivalent of the paper taped over the
+    SPIDAR screen. The ball vanishes at the same spot every trial (no
+    positional cue to the condition), arriving there at visibly different
+    speeds (0.76/0.93/1.07 m/s); the last ~66/54/44 ms (low/normal/high)
+    and the impact itself are hidden. Contact is at s = 25 cm, so keep the
+    value below 25; values ≤ 15 make the normal and high conditions
+    visually identical (same slope angle — trajectories only diverge past
+    the shorter slope's foot). The hiding point is protocol data: edit the
+    value and regenerate, no rebuild needed. 0 disables it.
   - **2AFC question**: `AskQuestion` (TP col 8) = 1 on test TPs only, so
     after the second ball of each pair the task asks which ball felt
     heavier. Two response zones (Target Table rows 3 = FIRST, 4 = SECOND —
