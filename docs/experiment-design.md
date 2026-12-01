@@ -144,8 +144,11 @@ The ball is hidden once its travel reaches OccludeDist (Load col 14; v2
 protocols set a fixed 20 cm for all conditions — the same occluder edge
 every trial, like the paper the SPIDAR experimenter taped over the screen;
 the ball reaches it at visibly different speeds and the final ~44–66 ms
-plus the impact are unseen). Physics, forces and events are unaffected;
-impact happens unseen.
+plus the impact are unseen). The hide is latched for the rest of the trial
+(2026-12-01 build): the rebound does not redisplay the ball, since bounce
+speed covaries with the condition and would be a visual cue right before
+the question. Physics, forces and events are unaffected; impact happens
+unseen.
 
 Event codes to log: BALL_RELEASE, CONTACT_START, CONTACT_END, TRIAL_END, HAND_LEFT_HOME,
 QUESTION_ON, RESPONSE_FIRST, RESPONSE_SECOND, RESPONSE_NONE.

@@ -6,7 +6,7 @@ Model {
     NumRootInports	    0
     NumRootOutports	    0
     ParameterArgumentNames  ""
-    ComputedModelVersion    "1.65"
+    ComputedModelVersion    "1.74"
     NumModelReferences	    0
     NumTestPointedSignals   0
   }
@@ -68,9 +68,9 @@ Model {
   ModifiedByFormat	  "%<Auto>"
   LastModifiedBy	  "Supat"
   ModifiedDateFormat	  "%<Auto>"
-  LastModifiedDate	  "Mon Nov 30 17:16:22 2026"
-  RTWModifiedTimeStamp	  717959782
-  ModelVersionFormat	  "1.%<AutoIncrement:65>"
+  LastModifiedDate	  "Tue Dec 01 16:43:45 2026"
+  RTWModifiedTimeStamp	  718044225
+  ModelVersionFormat	  "1.%<AutoIncrement:74>"
   ConfigurationManager	  "None"
   SampleTimeColors	  off
   SampleTimeAnnotations	  off
@@ -1120,14 +1120,14 @@ Model {
     ShowPageBoundaries	    off
     ZoomFactor		    "100"
     ReportName		    "simulink-default.rpt"
-    SIDHighWatermark	    "527"
+    SIDHighWatermark	    "617"
     Block {
       BlockType		      SubSystem
       Name		      "Ball_Engine"
-      SID		      "498"
+      SID		      "588"
       Ports		      [12, 8]
       Position		      [330, 430, 560, 635]
-      ZOrder		      498
+      ZOrder		      588
       LibraryVersion	      "1.32"
       ErrorFcn		      "Stateflow.Translate.translate"
       PermitHierarchicalResolution "ExplicitOnly"
@@ -1160,7 +1160,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "phase"
-	  SID			  "498::1"
+	  SID			  "588::1"
 	  Position		  [20, 101, 40, 119]
 	  ZOrder		  -1
 	  IconDisplay		  "Port number"
@@ -1168,7 +1168,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "home_row"
-	  SID			  "498::21"
+	  SID			  "588::21"
 	  Position		  [20, 136, 40, 154]
 	  ZOrder		  7
 	  Port			  "2"
@@ -1177,7 +1177,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "ball_row"
-	  SID			  "498::22"
+	  SID			  "588::22"
 	  Position		  [20, 171, 40, 189]
 	  ZOrder		  8
 	  Port			  "3"
@@ -1186,7 +1186,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "load_row"
-	  SID			  "498::23"
+	  SID			  "588::23"
 	  Position		  [20, 206, 40, 224]
 	  ZOrder		  9
 	  Port			  "4"
@@ -1195,7 +1195,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "KINdata"
-	  SID			  "498::24"
+	  SID			  "588::24"
 	  Position		  [20, 246, 40, 264]
 	  ZOrder		  10
 	  Port			  "5"
@@ -1204,7 +1204,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "Load_Table"
-	  SID			  "498::25"
+	  SID			  "588::25"
 	  Position		  [20, 281, 40, 299]
 	  ZOrder		  11
 	  Port			  "6"
@@ -1213,7 +1213,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "Target_Table"
-	  SID			  "498::26"
+	  SID			  "588::26"
 	  Position		  [20, 316, 40, 334]
 	  ZOrder		  12
 	  Port			  "7"
@@ -1222,7 +1222,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "Task_Wide"
-	  SID			  "498::27"
+	  SID			  "588::27"
 	  Position		  [20, 351, 40, 369]
 	  ZOrder		  13
 	  Port			  "8"
@@ -1231,7 +1231,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "TP_Table"
-	  SID			  "498::28"
+	  SID			  "588::28"
 	  Position		  [20, 386, 40, 404]
 	  ZOrder		  14
 	  Port			  "9"
@@ -1240,7 +1240,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "tp_row"
-	  SID			  "498::29"
+	  SID			  "588::29"
 	  Position		  [20, 426, 40, 444]
 	  ZOrder		  15
 	  Port			  "10"
@@ -1249,7 +1249,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "seed"
-	  SID			  "498::30"
+	  SID			  "588::30"
 	  Position		  [20, 461, 40, 479]
 	  ZOrder		  16
 	  Port			  "11"
@@ -1258,7 +1258,7 @@ Model {
 	Block {
 	  BlockType		  Inport
 	  Name			  "hand_in"
-	  SID			  "498::31"
+	  SID			  "588::31"
 	  Position		  [20, 496, 40, 514]
 	  ZOrder		  17
 	  Port			  "12"
@@ -1267,7 +1267,7 @@ Model {
 	Block {
 	  BlockType		  Demux
 	  Name			  " Demux "
-	  SID			  "498::19"
+	  SID			  "588::19"
 	  Ports			  [1, 1]
 	  Position		  [270, 425, 320, 465]
 	  ZOrder		  5
@@ -1276,7 +1276,7 @@ Model {
 	Block {
 	  BlockType		  S-Function
 	  Name			  " SFunction "
-	  SID			  "498::18"
+	  SID			  "588::18"
 	  Tag			  "Stateflow S-Function ball_impact 2"
 	  Ports			  [12, 9]
 	  Position		  [180, 110, 230, 370]
@@ -1336,14 +1336,14 @@ Model {
 	Block {
 	  BlockType		  Terminator
 	  Name			  " Terminator "
-	  SID			  "498::20"
+	  SID			  "588::20"
 	  Position		  [460, 436, 480, 454]
 	  ZOrder		  6
 	}
 	Block {
 	  BlockType		  Outport
 	  Name			  "vcodes"
-	  SID			  "498::5"
+	  SID			  "588::5"
 	  Position		  [460, 101, 480, 119]
 	  ZOrder		  -5
 	  IconDisplay		  "Port number"
@@ -1351,7 +1351,7 @@ Model {
 	Block {
 	  BlockType		  Outport
 	  Name			  "hand_forces"
-	  SID			  "498::32"
+	  SID			  "588::32"
 	  Position		  [460, 136, 480, 154]
 	  ZOrder		  18
 	  Port			  "2"
@@ -1360,7 +1360,7 @@ Model {
 	Block {
 	  BlockType		  Outport
 	  Name			  "ball_log"
-	  SID			  "498::33"
+	  SID			  "588::33"
 	  Position		  [460, 171, 480, 189]
 	  ZOrder		  19
 	  Port			  "3"
@@ -1369,7 +1369,7 @@ Model {
 	Block {
 	  BlockType		  Outport
 	  Name			  "pen_out"
-	  SID			  "498::34"
+	  SID			  "588::34"
 	  Position		  [460, 206, 480, 224]
 	  ZOrder		  20
 	  Port			  "4"
@@ -1378,7 +1378,7 @@ Model {
 	Block {
 	  BlockType		  Outport
 	  Name			  "speed_out"
-	  SID			  "498::35"
+	  SID			  "588::35"
 	  Position		  [460, 246, 480, 264]
 	  ZOrder		  21
 	  Port			  "5"
@@ -1387,7 +1387,7 @@ Model {
 	Block {
 	  BlockType		  Outport
 	  Name			  "delay_ms"
-	  SID			  "498::36"
+	  SID			  "588::36"
 	  Position		  [460, 281, 480, 299]
 	  ZOrder		  22
 	  Port			  "6"
@@ -1396,7 +1396,7 @@ Model {
 	Block {
 	  BlockType		  Outport
 	  Name			  "timeout_ms"
-	  SID			  "498::37"
+	  SID			  "588::37"
 	  Position		  [460, 316, 480, 334]
 	  ZOrder		  23
 	  Port			  "7"
@@ -1405,7 +1405,7 @@ Model {
 	Block {
 	  BlockType		  Outport
 	  Name			  "ask_q"
-	  SID			  "498::38"
+	  SID			  "588::38"
 	  Position		  [460, 351, 480, 369]
 	  ZOrder		  24
 	  Port			  "8"
@@ -1564,84 +1564,84 @@ Model {
     Block {
       BlockType		      From
       Name		      "DBG_From_Mon"
-      SID		      "519"
+      SID		      "609"
       Position		      [900, 760, 1020, 780]
-      ZOrder		      519
+      ZOrder		      609
       GotoTag		      "DBG_MonStat"
     }
     Block {
       BlockType		      From
       Name		      "DBG_From_Run"
-      SID		      "520"
+      SID		      "610"
       Position		      [900, 800, 1020, 820]
-      ZOrder		      520
+      ZOrder		      610
       GotoTag		      "Run_Status"
     }
     Block {
       BlockType		      From
       Name		      "DBG_From_Scal1"
-      SID		      "516"
+      SID		      "606"
       Position		      [900, 600, 1020, 620]
-      ZOrder		      516
+      ZOrder		      606
       GotoTag		      "KINARMEPScalingRobot1"
     }
     Block {
       BlockType		      From
       Name		      "DBG_From_Scal2"
-      SID		      "517"
+      SID		      "607"
       Position		      [900, 640, 1020, 660]
-      ZOrder		      517
+      ZOrder		      607
       GotoTag		      "KINARMEPScalingRobot2"
     }
     Block {
       BlockType		      From
       Name		      "DBG_From_TqCmd"
-      SID		      "518"
+      SID		      "608"
       Position		      [900, 680, 1020, 700]
-      ZOrder		      518
+      ZOrder		      608
       GotoTag		      "KINARMEPTorqueCMD"
     }
     Block {
       BlockType		      Mux
       Name		      "DBG_Mux"
-      SID		      "526"
+      SID		      "616"
       Ports		      [7, 1]
       Position		      [1230, 580, 1240, 880]
-      ZOrder		      526
+      ZOrder		      616
       Inputs		      "7"
       DisplayOption	      "bar"
     }
     Block {
       BlockType		      Reshape
       Name		      "DBG_R_ball"
-      SID		      "523"
+      SID		      "613"
       Ports		      [1, 1]
       Position		      [1060, 540, 1100, 560]
-      ZOrder		      523
+      ZOrder		      613
     }
     Block {
       BlockType		      Reshape
       Name		      "DBG_R_m37"
-      SID		      "525"
+      SID		      "615"
       Ports		      [1, 1]
       Position		      [1150, 840, 1180, 860]
-      ZOrder		      525
+      ZOrder		      615
     }
     Block {
       BlockType		      Reshape
       Name		      "DBG_R_tq"
-      SID		      "524"
+      SID		      "614"
       Ports		      [1, 1]
       Position		      [1150, 680, 1180, 700]
-      ZOrder		      524
+      ZOrder		      614
     }
     Block {
       BlockType		      Selector
       Name		      "DBG_Sel_M37"
-      SID		      "522"
+      SID		      "612"
       Ports		      [1, 1]
       Position		      [1040, 840, 1080, 860]
-      ZOrder		      522
+      ZOrder		      612
       NumberOfDimensions      "2"
       IndexOptions	      "Index vector (dialog),Index vector (dialog)"
       Indices		      "[1 2],37"
@@ -1650,10 +1650,10 @@ Model {
     Block {
       BlockType		      Selector
       Name		      "DBG_Sel_Tq"
-      SID		      "521"
+      SID		      "611"
       Ports		      [1, 1]
       Position		      [1040, 680, 1080, 700]
-      ZOrder		      521
+      ZOrder		      611
       InputPortWidth	      "4"
       IndexOptions	      "Index vector (dialog)"
       Indices		      "[1 2]"
@@ -1788,7 +1788,7 @@ Model {
 	TiledPageScale		1
 	ShowPageBoundaries	off
 	ZoomFactor		"100"
-	SIDHighWatermark	"498"
+	SIDHighWatermark	"501"
 	Block {
 	  BlockType		  Inport
 	  Name			  "logging_enable"
@@ -6601,9 +6601,9 @@ Model {
 	    Block {
 	      BlockType		      Goto
 	      Name		      "DBG_Mon_Goto"
-	      SID		      "3:498"
+	      SID		      "3:501"
 	      Position		      [1650, 950, 1790, 980]
-	      ZOrder		      20
+	      ZOrder		      23
 	      GotoTag		      "DBG_MonStat"
 	      TagVisibility	      "global"
 	    }
@@ -12051,10 +12051,10 @@ Model {
     Block {
       BlockType		      Reference
       Name		      "Forces_to_Torques"
-      SID		      "506"
+      SID		      "596"
       Ports		      [1, 1]
       Position		      [620, 480, 760, 530]
-      ZOrder		      506
+      ZOrder		      596
       BackgroundColor	      "[0.741176, 0.686275, 0.607843]"
       LibraryVersion	      "1.280"
       SourceBlock	      "KINARM_loads/Forces_to_Torques"
@@ -12063,57 +12063,57 @@ Model {
     Block {
       BlockType		      From
       Name		      "From_KINdata"
-      SID		      "499"
+      SID		      "589"
       Position		      [180, 430, 280, 450]
-      ZOrder		      499
+      ZOrder		      589
       GotoTag		      "KINdata"
     }
     Block {
       BlockType		      From
       Name		      "From_LoadTable"
-      SID		      "500"
+      SID		      "590"
       Position		      [180, 470, 280, 490]
-      ZOrder		      500
+      ZOrder		      590
       GotoTag		      "Load_Table"
     }
     Block {
       BlockType		      From
       Name		      "From_Seed"
-      SID		      "505"
+      SID		      "595"
       Position		      [180, 670, 280, 690]
-      ZOrder		      505
+      ZOrder		      595
       GotoTag		      "seed"
     }
     Block {
       BlockType		      From
       Name		      "From_TPRow"
-      SID		      "504"
+      SID		      "594"
       Position		      [180, 630, 280, 650]
-      ZOrder		      504
+      ZOrder		      594
       GotoTag		      "TP_row"
     }
     Block {
       BlockType		      From
       Name		      "From_TPTable"
-      SID		      "503"
+      SID		      "593"
       Position		      [180, 590, 280, 610]
-      ZOrder		      503
+      ZOrder		      593
       GotoTag		      "TP_Table"
     }
     Block {
       BlockType		      From
       Name		      "From_TargetTable"
-      SID		      "501"
+      SID		      "591"
       Position		      [180, 510, 280, 530]
-      ZOrder		      501
+      ZOrder		      591
       GotoTag		      "Target_Table"
     }
     Block {
       BlockType		      From
       Name		      "From_TaskWide"
-      SID		      "502"
+      SID		      "592"
       Position		      [180, 550, 280, 570]
-      ZOrder		      502
+      ZOrder		      592
       GotoTag		      "Task_Wide_Parameters"
     }
     Block {
@@ -16153,10 +16153,10 @@ Model {
     Block {
       BlockType		      MinMax
       Name		      "HIT_any"
-      SID		      "515"
+      SID		      "605"
       Ports		      [2, 1]
       Position		      [95, 472, 125, 503]
-      ZOrder		      515
+      ZOrder		      605
       Function		      "max"
       Inputs		      "2"
     }
@@ -16176,10 +16176,10 @@ Model {
     Block {
       BlockType		      Reference
       Name		      "KINARM_Apply_Loads"
-      SID		      "507"
+      SID		      "597"
       Ports		      [1]
       Position		      [800, 480, 920, 530]
-      ZOrder		      507
+      ZOrder		      597
       BackgroundColor	      "[0.741176, 0.686275, 0.607843]"
       LibraryVersion	      "1.280"
       SourceBlock	      "KINARM_loads/KINARM_Apply_Loads"
@@ -16191,10 +16191,10 @@ Model {
     Block {
       BlockType		      Reference
       Name		      "KINARM_EP_Apply_Loads"
-      SID		      "527"
+      SID		      "617"
       Ports		      [1]
       Position		      [800, 562, 920, 608]
-      ZOrder		      527
+      ZOrder		      617
       BackgroundColor	      "[0.741176, 0.686275, 0.607843]"
       LibraryVersion	      "1.120"
       SourceBlock	      "KINARM_EP_loads/KINARM_EP_Apply_Loads"
@@ -16226,10 +16226,10 @@ Model {
     Block {
       BlockType		      Reference
       Name		      "KINARM_HandInTarget2"
-      SID		      "514"
+      SID		      "604"
       Ports		      [0, 1]
       Position		      [30, 410, 160, 450]
-      ZOrder		      514
+      ZOrder		      604
       BackgroundColor	      "[0.741176, 0.686275, 0.607843]"
       LibraryVersion	      "1.1325"
       SourceBlock	      "KINARM_general/KINARM_HandInTarget"
@@ -16343,14 +16343,14 @@ Model {
 	TiledPageScale		1
 	ShowPageBoundaries	off
 	ZoomFactor		"100"
-	SIDHighWatermark	"2431"
+	SIDHighWatermark	"2698"
 	Block {
 	  BlockType		  SubSystem
 	  Name			  "TP_table"
-	  SID			  "4:2388"
+	  SID			  "4:2655"
 	  Ports			  []
 	  Position		  [100, 200, 240, 240]
-	  ZOrder		  227
+	  ZOrder		  248
 	  MinAlgLoopOccurrences	  off
 	  PropExecContextOutsideSubsystem off
 	  RTWSystemCode		  "Auto"
@@ -16377,7 +16377,7 @@ Model {
 	      BlockType		      Constant
 	      Name		      "AskQuestion;AskQuestion;int;Ask the 2AFC comparison question (which ball felt heavier) after this "
 	      "trial: 1 = ask, 0 = skip. Response zones are Target Table rows 3 (FIRST) and 4 (SECOND);;;none;;"
-	      SID		      "4:2403"
+	      SID		      "4:2670"
 	      Position		      [200, 440, 240, 480]
 	      ZOrder		      15
 	      Value		      "8"
@@ -16386,7 +16386,7 @@ Model {
 	      BlockType		      Constant
 	      Name		      "BallTarget;BallTarget;target;Target Table row of the ball graphic (X and Y overridden each tick);;"
 	      ";none;;"
-	      SID		      "4:2391"
+	      SID		      "4:2658"
 	      Position		      [200, 80, 240, 120]
 	      ZOrder		      3
 	      Value		      "2"
@@ -16394,7 +16394,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "HoldTime;HoldTime;int;Required hold at home before release (ms);;;none;;"
-	      SID		      "4:2395"
+	      SID		      "4:2662"
 	      Position		      [200, 200, 240, 240]
 	      ZOrder		      7
 	      Value		      "4"
@@ -16402,14 +16402,14 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "HomeTarget;HomeTarget;target;Target Table row of the home target;;;none;;"
-	      SID		      "4:2389"
+	      SID		      "4:2656"
 	      Position		      [200, 20, 240, 60]
 	      ZOrder		      1
 	    }
 	    Block {
 	      BlockType		      Constant
 	      Name		      "Load;Load;load;Load Table row for this trial;;;none;;"
-	      SID		      "4:2393"
+	      SID		      "4:2660"
 	      Position		      [200, 140, 240, 180]
 	      ZOrder		      5
 	      Value		      "3"
@@ -16417,7 +16417,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "ReleaseDelayMax;ReleaseDelayMax;int;Maximum random delay before ball release (ms);;;none;;"
-	      SID		      "4:2399"
+	      SID		      "4:2666"
 	      Position		      [200, 320, 240, 360]
 	      ZOrder		      11
 	      Value		      "6"
@@ -16425,7 +16425,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "ReleaseDelayMin;ReleaseDelayMin;int;Minimum random delay before ball release (ms);;;none;;"
-	      SID		      "4:2397"
+	      SID		      "4:2664"
 	      Position		      [200, 260, 240, 300]
 	      ZOrder		      9
 	      Value		      "5"
@@ -16433,63 +16433,63 @@ Model {
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator1"
-	      SID		      "4:2390"
+	      SID		      "4:2657"
 	      Position		      [300, 30, 340, 50]
 	      ZOrder		      2
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator2"
-	      SID		      "4:2392"
+	      SID		      "4:2659"
 	      Position		      [300, 90, 340, 110]
 	      ZOrder		      4
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator3"
-	      SID		      "4:2394"
+	      SID		      "4:2661"
 	      Position		      [300, 150, 340, 170]
 	      ZOrder		      6
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator4"
-	      SID		      "4:2396"
+	      SID		      "4:2663"
 	      Position		      [300, 210, 340, 230]
 	      ZOrder		      8
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator5"
-	      SID		      "4:2398"
+	      SID		      "4:2665"
 	      Position		      [300, 270, 340, 290]
 	      ZOrder		      10
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator6"
-	      SID		      "4:2400"
+	      SID		      "4:2667"
 	      Position		      [300, 330, 340, 350]
 	      ZOrder		      12
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator7"
-	      SID		      "4:2402"
+	      SID		      "4:2669"
 	      Position		      [300, 390, 340, 410]
 	      ZOrder		      14
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator8"
-	      SID		      "4:2404"
+	      SID		      "4:2671"
 	      Position		      [300, 450, 340, 470]
 	      ZOrder		      16
 	    }
 	    Block {
 	      BlockType		      Constant
 	      Name		      "TrialTimeout;TrialTimeout;int;Maximum trial duration (ms);;;none;;"
-	      SID		      "4:2401"
+	      SID		      "4:2668"
 	      Position		      [200, 380, 240, 420]
 	      ZOrder		      13
 	      Value		      "7"
@@ -16549,10 +16549,10 @@ Model {
 	Block {
 	  BlockType		  SubSystem
 	  Name			  "buttons"
-	  SID			  "4:2427"
+	  SID			  "4:2694"
 	  Ports			  []
 	  Position		  [100, 380, 240, 420]
-	  ZOrder		  230
+	  ZOrder		  251
 	  MinAlgLoopOccurrences	  off
 	  PropExecContextOutsideSubsystem off
 	  RTWSystemCode		  "Auto"
@@ -16578,7 +16578,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "BTN_MARK;Mark event;;Marks a timestamp event in the data;;;;;"
-	      SID		      "4:2428"
+	      SID		      "4:2695"
 	      Position		      [200, 20, 240, 60]
 	      ZOrder		      1
 	      Value		      "2"
@@ -16586,7 +16586,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "BTN_REPEAT;Repeat trial;;Repeat the current trial;;;;;"
-	      SID		      "4:2430"
+	      SID		      "4:2697"
 	      Position		      [200, 80, 240, 120]
 	      ZOrder		      3
 	      Value		      "3"
@@ -16594,14 +16594,14 @@ Model {
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator1"
-	      SID		      "4:2429"
+	      SID		      "4:2696"
 	      Position		      [300, 30, 340, 50]
 	      ZOrder		      2
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator2"
-	      SID		      "4:2431"
+	      SID		      "4:2698"
 	      Position		      [300, 90, 340, 110]
 	      ZOrder		      4
 	    }
@@ -16622,10 +16622,10 @@ Model {
 	Block {
 	  BlockType		  SubSystem
 	  Name			  "events"
-	  SID			  "4:2410"
+	  SID			  "4:2677"
 	  Ports			  []
 	  Position		  [100, 320, 240, 360]
-	  ZOrder		  229
+	  ZOrder		  250
 	  MinAlgLoopOccurrences	  off
 	  PropExecContextOutsideSubsystem off
 	  RTWSystemCode		  "Auto"
@@ -16651,14 +16651,14 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "E_BALL_RELEASE;BALL_RELEASE;;Ball released at the slope top;;;none;;"
-	      SID		      "4:2411"
+	      SID		      "4:2678"
 	      Position		      [200, 20, 240, 60]
 	      ZOrder		      1
 	    }
 	    Block {
 	      BlockType		      Constant
 	      Name		      "E_CONTACT_END;CONTACT_END;;Ball-hand contact ended;;;none;;"
-	      SID		      "4:2415"
+	      SID		      "4:2682"
 	      Position		      [200, 140, 240, 180]
 	      ZOrder		      5
 	      Value		      "3"
@@ -16666,7 +16666,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "E_CONTACT_START;CONTACT_START;;Ball-hand contact started (pen greater than 0);;;none;;"
-	      SID		      "4:2413"
+	      SID		      "4:2680"
 	      Position		      [200, 80, 240, 120]
 	      ZOrder		      3
 	      Value		      "2"
@@ -16674,7 +16674,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "E_HAND_LEFT_HOME;HAND_LEFT_HOME;;Hand left home before impact - trial aborted;;;error;;"
-	      SID		      "4:2417"
+	      SID		      "4:2684"
 	      Position		      [200, 200, 240, 240]
 	      ZOrder		      7
 	      Value		      "4"
@@ -16682,7 +16682,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "E_QUESTION_ON;QUESTION_ON;;Comparison question shown (which ball felt heavier);;;none;;"
-	      SID		      "4:2419"
+	      SID		      "4:2686"
 	      Position		      [200, 260, 240, 300]
 	      ZOrder		      9
 	      Value		      "5"
@@ -16690,7 +16690,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "E_RESPONSE_FIRST;RESPONSE_FIRST;;Answer: the FIRST ball felt heavier;;;none;;"
-	      SID		      "4:2421"
+	      SID		      "4:2688"
 	      Position		      [200, 320, 240, 360]
 	      ZOrder		      11
 	      Value		      "6"
@@ -16698,7 +16698,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "E_RESPONSE_NONE;RESPONSE_NONE;;Question timed out with no answer;;;error;;"
-	      SID		      "4:2425"
+	      SID		      "4:2692"
 	      Position		      [200, 440, 240, 480]
 	      ZOrder		      15
 	      Value		      "8"
@@ -16706,7 +16706,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "E_RESPONSE_SECOND;RESPONSE_SECOND;;Answer: the SECOND ball felt heavier;;;none;;"
-	      SID		      "4:2423"
+	      SID		      "4:2690"
 	      Position		      [200, 380, 240, 420]
 	      ZOrder		      13
 	      Value		      "7"
@@ -16714,56 +16714,56 @@ Model {
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator1"
-	      SID		      "4:2412"
+	      SID		      "4:2679"
 	      Position		      [300, 30, 340, 50]
 	      ZOrder		      2
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator2"
-	      SID		      "4:2414"
+	      SID		      "4:2681"
 	      Position		      [300, 90, 340, 110]
 	      ZOrder		      4
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator3"
-	      SID		      "4:2416"
+	      SID		      "4:2683"
 	      Position		      [300, 150, 340, 170]
 	      ZOrder		      6
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator4"
-	      SID		      "4:2418"
+	      SID		      "4:2685"
 	      Position		      [300, 210, 340, 230]
 	      ZOrder		      8
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator5"
-	      SID		      "4:2420"
+	      SID		      "4:2687"
 	      Position		      [300, 270, 340, 290]
 	      ZOrder		      10
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator6"
-	      SID		      "4:2422"
+	      SID		      "4:2689"
 	      Position		      [300, 330, 340, 350]
 	      ZOrder		      12
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator7"
-	      SID		      "4:2424"
+	      SID		      "4:2691"
 	      Position		      [300, 390, 340, 410]
 	      ZOrder		      14
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator8"
-	      SID		      "4:2426"
+	      SID		      "4:2693"
 	      Position		      [300, 450, 340, 470]
 	      ZOrder		      16
 	    }
@@ -16820,10 +16820,10 @@ Model {
 	Block {
 	  BlockType		  SubSystem
 	  Name			  "load_table"
-	  SID			  "4:2359"
+	  SID			  "4:2626"
 	  Ports			  []
 	  Position		  [100, 140, 240, 180]
-	  ZOrder		  226
+	  ZOrder		  247
 	  MinAlgLoopOccurrences	  off
 	  PropExecContextOutsideSubsystem off
 	  RTWSystemCode		  "Auto"
@@ -16849,14 +16849,14 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "BallMass;BallMass;float;Ball mass (kg);;;none;;"
-	      SID		      "4:2360"
+	      SID		      "4:2627"
 	      Position		      [200, 20, 240, 60]
 	      ZOrder		      1
 	    }
 	    Block {
 	      BlockType		      Constant
 	      Name		      "BallRadius;BallRadius;float;Ball radius (cm);;;none;;"
-	      SID		      "4:2362"
+	      SID		      "4:2629"
 	      Position		      [200, 80, 240, 120]
 	      ZOrder		      3
 	      Value		      "2"
@@ -16864,7 +16864,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "Bc;Bc;float;Contact damping (N s per m);;;none;;"
-	      SID		      "4:2374"
+	      SID		      "4:2641"
 	      Position		      [200, 440, 240, 480]
 	      ZOrder		      15
 	      Value		      "8"
@@ -16873,7 +16873,7 @@ Model {
 	      BlockType		      Constant
 	      Name		      "DrawRadius;DrawRadius;float;Drawn ball radius (cm); 0 = draw at BallRadius. Physics always uses Ba"
 	      "llRadius (visuo-haptic decoupling, SPIDAR port);;;none;;"
-	      SID		      "4:2384"
+	      SID		      "4:2651"
 	      Position		      [200, 740, 240, 780]
 	      ZOrder		      25
 	      Value		      "13"
@@ -16881,7 +16881,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "FlatLength;FlatLength;float;Flat run-out length (cm);;;none;;"
-	      SID		      "4:2368"
+	      SID		      "4:2635"
 	      Position		      [200, 260, 240, 300]
 	      ZOrder		      9
 	      Value		      "5"
@@ -16889,7 +16889,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "Fmax;Fmax;float;Contact force clamp (N), also hard-clamped in the model;;;none;;"
-	      SID		      "4:2376"
+	      SID		      "4:2643"
 	      Position		      [200, 500, 240, 540]
 	      ZOrder		      17
 	      Value		      "9"
@@ -16897,7 +16897,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "HapticsOn;HapticsOn;int;Contact force on (1) or visual only (0);;;none;;"
-	      SID		      "4:2378"
+	      SID		      "4:2645"
 	      Position		      [200, 560, 240, 600]
 	      ZOrder		      19
 	      Value		      "10"
@@ -16905,7 +16905,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "Kc;Kc;float;Contact stiffness (N per m);;;none;;"
-	      SID		      "4:2372"
+	      SID		      "4:2639"
 	      Position		      [200, 380, 240, 420]
 	      ZOrder		      13
 	      Value		      "7"
@@ -16914,7 +16914,7 @@ Model {
 	      BlockType		      Constant
 	      Name		      "OccludeDist;OccludeDist;float;Ball hidden once its travel from the slope top reaches this distance"
 	      " (cm); 0 = never hidden. Set equal to SlopeLength to hide at slope exit (SPIDAR paper occluder);;;none;;"
-	      SID		      "4:2386"
+	      SID		      "4:2653"
 	      Position		      [200, 800, 240, 840]
 	      ZOrder		      27
 	      Value		      "14"
@@ -16922,7 +16922,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "RollRes;RollRes;float;Rolling resistance coefficient;;;none;;"
-	      SID		      "4:2370"
+	      SID		      "4:2637"
 	      Position		      [200, 320, 240, 360]
 	      ZOrder		      11
 	      Value		      "6"
@@ -16930,7 +16930,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "SlopeAngle;SlopeAngle;float;Slope angle (deg);;;none;;"
-	      SID		      "4:2364"
+	      SID		      "4:2631"
 	      Position		      [200, 140, 240, 180]
 	      ZOrder		      5
 	      Value		      "3"
@@ -16938,7 +16938,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "SlopeLength;SlopeLength;float;Slope length (cm);;;none;;"
-	      SID		      "4:2366"
+	      SID		      "4:2633"
 	      Position		      [200, 200, 240, 240]
 	      ZOrder		      7
 	      Value		      "4"
@@ -16946,105 +16946,105 @@ Model {
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator1"
-	      SID		      "4:2361"
+	      SID		      "4:2628"
 	      Position		      [300, 30, 340, 50]
 	      ZOrder		      2
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator10"
-	      SID		      "4:2379"
+	      SID		      "4:2646"
 	      Position		      [300, 570, 340, 590]
 	      ZOrder		      20
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator11"
-	      SID		      "4:2381"
+	      SID		      "4:2648"
 	      Position		      [300, 630, 340, 650]
 	      ZOrder		      22
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator12"
-	      SID		      "4:2383"
+	      SID		      "4:2650"
 	      Position		      [300, 690, 340, 710]
 	      ZOrder		      24
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator13"
-	      SID		      "4:2385"
+	      SID		      "4:2652"
 	      Position		      [300, 750, 340, 770]
 	      ZOrder		      26
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator14"
-	      SID		      "4:2387"
+	      SID		      "4:2654"
 	      Position		      [300, 810, 340, 830]
 	      ZOrder		      28
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator2"
-	      SID		      "4:2363"
+	      SID		      "4:2630"
 	      Position		      [300, 90, 340, 110]
 	      ZOrder		      4
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator3"
-	      SID		      "4:2365"
+	      SID		      "4:2632"
 	      Position		      [300, 150, 340, 170]
 	      ZOrder		      6
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator4"
-	      SID		      "4:2367"
+	      SID		      "4:2634"
 	      Position		      [300, 210, 340, 230]
 	      ZOrder		      8
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator5"
-	      SID		      "4:2369"
+	      SID		      "4:2636"
 	      Position		      [300, 270, 340, 290]
 	      ZOrder		      10
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator6"
-	      SID		      "4:2371"
+	      SID		      "4:2638"
 	      Position		      [300, 330, 340, 350]
 	      ZOrder		      12
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator7"
-	      SID		      "4:2373"
+	      SID		      "4:2640"
 	      Position		      [300, 390, 340, 410]
 	      ZOrder		      14
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator8"
-	      SID		      "4:2375"
+	      SID		      "4:2642"
 	      Position		      [300, 450, 340, 470]
 	      ZOrder		      16
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator9"
-	      SID		      "4:2377"
+	      SID		      "4:2644"
 	      Position		      [300, 510, 340, 530]
 	      ZOrder		      18
 	    }
 	    Block {
 	      BlockType		      Constant
 	      Name		      "TransientAmp;TransientAmp;float;Impact transient amplitude (N per unit impact speed);;;none;;"
-	      SID		      "4:2380"
+	      SID		      "4:2647"
 	      Position		      [200, 620, 240, 660]
 	      ZOrder		      21
 	      Value		      "11"
@@ -17052,7 +17052,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "TransientFreq;TransientFreq;float;Impact transient frequency (Hz);;;none;;"
-	      SID		      "4:2382"
+	      SID		      "4:2649"
 	      Position		      [200, 680, 240, 720]
 	      ZOrder		      23
 	      Value		      "12"
@@ -17148,10 +17148,10 @@ Model {
 	Block {
 	  BlockType		  SubSystem
 	  Name			  "target_table"
-	  SID			  "4:2348"
+	  SID			  "4:2615"
 	  Ports			  []
 	  Position		  [100, 80, 240, 120]
-	  ZOrder		  225
+	  ZOrder		  246
 	  MinAlgLoopOccurrences	  off
 	  PropExecContextOutsideSubsystem off
 	  RTWSystemCode		  "Auto"
@@ -17177,7 +17177,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "Colour;Colour;colour;Target colour;;;none;;"
-	      SID		      "4:2357"
+	      SID		      "4:2624"
 	      Position		      [200, 260, 240, 300]
 	      ZOrder		      9
 	      Value		      "5"
@@ -17185,7 +17185,7 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "LogRadius;LogRadius;float;Hand-in-target logical radius (cm);;;none;;"
-	      SID		      "4:2355"
+	      SID		      "4:2622"
 	      Position		      [200, 200, 240, 240]
 	      ZOrder		      7
 	      Value		      "4"
@@ -17193,42 +17193,42 @@ Model {
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator1"
-	      SID		      "4:2350"
+	      SID		      "4:2617"
 	      Position		      [300, 30, 340, 50]
 	      ZOrder		      2
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator2"
-	      SID		      "4:2352"
+	      SID		      "4:2619"
 	      Position		      [300, 90, 340, 110]
 	      ZOrder		      4
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator3"
-	      SID		      "4:2354"
+	      SID		      "4:2621"
 	      Position		      [300, 150, 340, 170]
 	      ZOrder		      6
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator4"
-	      SID		      "4:2356"
+	      SID		      "4:2623"
 	      Position		      [300, 210, 340, 230]
 	      ZOrder		      8
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator5"
-	      SID		      "4:2358"
+	      SID		      "4:2625"
 	      Position		      [300, 270, 340, 290]
 	      ZOrder		      10
 	    }
 	    Block {
 	      BlockType		      Constant
 	      Name		      "VisRadius;VisRadius;float;Drawn radius of the target circle (cm);;;none;;"
-	      SID		      "4:2353"
+	      SID		      "4:2620"
 	      Position		      [200, 140, 240, 180]
 	      ZOrder		      5
 	      Value		      "3"
@@ -17236,14 +17236,14 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "col_x;X;float;X Position (cm) of the target relative to  local (0,0);;;none;;"
-	      SID		      "4:2349"
+	      SID		      "4:2616"
 	      Position		      [200, 20, 240, 60]
 	      ZOrder		      1
 	    }
 	    Block {
 	      BlockType		      Constant
 	      Name		      "col_y;Y;float;Y Position (cm) of the target relative to  local (0,0);;;none;;"
-	      SID		      "4:2351"
+	      SID		      "4:2618"
 	      Position		      [200, 80, 240, 120]
 	      ZOrder		      3
 	      Value		      "2"
@@ -17283,10 +17283,10 @@ Model {
 	Block {
 	  BlockType		  SubSystem
 	  Name			  "task_definition"
-	  SID			  "4:2343"
+	  SID			  "4:2610"
 	  Ports			  []
 	  Position		  [100, 20, 240, 60]
-	  ZOrder		  224
+	  ZOrder		  245
 	  MinAlgLoopOccurrences	  off
 	  PropExecContextOutsideSubsystem off
 	  RTWSystemCode		  "Auto"
@@ -17312,14 +17312,14 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "INSTRUCTIONS="
-	      SID		      "4:2344"
+	      SID		      "4:2611"
 	      Position		      [200, 20, 240, 60]
 	      ZOrder		      1
 	    }
 	    Block {
 	      BlockType		      Constant
 	      Name		      "LOAD_FOR=EITHER"
-	      SID		      "4:2346"
+	      SID		      "4:2613"
 	      Position		      [200, 80, 240, 120]
 	      ZOrder		      3
 	      Value		      "2"
@@ -17327,14 +17327,14 @@ Model {
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator1"
-	      SID		      "4:2345"
+	      SID		      "4:2612"
 	      Position		      [300, 30, 340, 50]
 	      ZOrder		      2
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator2"
-	      SID		      "4:2347"
+	      SID		      "4:2614"
 	      Position		      [300, 90, 340, 110]
 	      ZOrder		      4
 	    }
@@ -17355,10 +17355,10 @@ Model {
 	Block {
 	  BlockType		  SubSystem
 	  Name			  "task_wide"
-	  SID			  "4:2405"
+	  SID			  "4:2672"
 	  Ports			  []
 	  Position		  [100, 260, 240, 300]
-	  ZOrder		  228
+	  ZOrder		  249
 	  MinAlgLoopOccurrences	  off
 	  PropExecContextOutsideSubsystem off
 	  RTWSystemCode		  "Auto"
@@ -17385,7 +17385,7 @@ Model {
 	      BlockType		      Constant
 	      Name		      "ApproachDir;ApproachDir;float;Ball approach direction (deg) with 90 = lateral from +X and 0 = towa"
 	      "rd body;;;none;;"
-	      SID		      "4:2408"
+	      SID		      "4:2675"
 	      Position		      [200, 80, 240, 120]
 	      ZOrder		      3
 	      Value		      "2"
@@ -17393,21 +17393,21 @@ Model {
 	    Block {
 	      BlockType		      Constant
 	      Name		      "HandRadius;HandRadius;float;Hand contact (paddle) radius (cm);;;none;;"
-	      SID		      "4:2406"
+	      SID		      "4:2673"
 	      Position		      [200, 20, 240, 60]
 	      ZOrder		      1
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator1"
-	      SID		      "4:2407"
+	      SID		      "4:2674"
 	      Position		      [300, 30, 340, 50]
 	      ZOrder		      2
 	    }
 	    Block {
 	      BlockType		      Terminator
 	      Name		      "Terminator2"
-	      SID		      "4:2409"
+	      SID		      "4:2676"
 	      Position		      [300, 90, 340, 110]
 	      ZOrder		      4
 	    }
@@ -17871,49 +17871,49 @@ Model {
     Block {
       BlockType		      UnitDelay
       Name		      "UD_ask"
-      SID		      "512"
+      SID		      "602"
       Position		      [620, 810, 660, 840]
-      ZOrder		      512
+      ZOrder		      602
       SampleTime	      "0.001"
     }
     Block {
       BlockType		      UnitDelay
       Name		      "UD_delay"
-      SID		      "510"
+      SID		      "600"
       Position		      [620, 660, 660, 690]
-      ZOrder		      510
+      ZOrder		      600
       SampleTime	      "0.001"
     }
     Block {
       BlockType		      UnitDelay
       Name		      "UD_hand"
-      SID		      "513"
+      SID		      "603"
       Position		      [620, 760, 660, 790]
-      ZOrder		      513
+      ZOrder		      603
       SampleTime	      "0.001"
     }
     Block {
       BlockType		      UnitDelay
       Name		      "UD_pen"
-      SID		      "508"
+      SID		      "598"
       Position		      [620, 560, 660, 590]
-      ZOrder		      508
+      ZOrder		      598
       SampleTime	      "0.001"
     }
     Block {
       BlockType		      UnitDelay
       Name		      "UD_speed"
-      SID		      "509"
+      SID		      "599"
       Position		      [620, 610, 660, 640]
-      ZOrder		      509
+      ZOrder		      599
       SampleTime	      "0.001"
     }
     Block {
       BlockType		      UnitDelay
       Name		      "UD_timeout"
-      SID		      "511"
+      SID		      "601"
       Position		      [620, 710, 660, 740]
-      ZOrder		      511
+      ZOrder		      601
       SampleTime	      "0.001"
     }
     Block {
@@ -18731,7 +18731,7 @@ Stateflow {
     toolbarMode		    LIBRARY_TOOLBAR
     subviewS {
     }
-    ssIdHighWaterMark	    453
+    ssIdHighWaterMark	    576
     decomposition	    CLUSTER_CHART
     firstEvent		    33
     firstData		    17
@@ -18751,7 +18751,7 @@ Stateflow {
     treeNode		    [2 0 0 4]
     visible		    0
     subviewer		    2
-    ssIdNumber		    413
+    ssIdNumber		    536
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18764,7 +18764,7 @@ Stateflow {
     treeNode		    [2 0 3 5]
     visible		    0
     subviewer		    2
-    ssIdNumber		    414
+    ssIdNumber		    537
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18777,7 +18777,7 @@ Stateflow {
     treeNode		    [2 0 4 7]
     visible		    0
     subviewer		    2
-    ssIdNumber		    415
+    ssIdNumber		    538
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18790,7 +18790,7 @@ Stateflow {
     treeNode		    [2 0 7 9]
     visible		    0
     subviewer		    2
-    ssIdNumber		    416
+    ssIdNumber		    539
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18803,7 +18803,7 @@ Stateflow {
     treeNode		    [2 0 5 6]
     visible		    0
     subviewer		    2
-    ssIdNumber		    417
+    ssIdNumber		    540
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18816,7 +18816,7 @@ Stateflow {
     treeNode		    [2 0 9 16]
     visible		    0
     subviewer		    2
-    ssIdNumber		    418
+    ssIdNumber		    541
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18829,7 +18829,7 @@ Stateflow {
     treeNode		    [2 0 6 8]
     visible		    0
     subviewer		    2
-    ssIdNumber		    419
+    ssIdNumber		    542
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18842,7 +18842,7 @@ Stateflow {
     treeNode		    [2 0 15 11]
     visible		    0
     subviewer		    2
-    ssIdNumber		    420
+    ssIdNumber		    543
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18855,7 +18855,7 @@ Stateflow {
     treeNode		    [2 0 10 14]
     visible		    0
     subviewer		    2
-    ssIdNumber		    421
+    ssIdNumber		    544
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18868,7 +18868,7 @@ Stateflow {
     treeNode		    [2 0 14 0]
     visible		    0
     subviewer		    2
-    ssIdNumber		    422
+    ssIdNumber		    545
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18881,7 +18881,7 @@ Stateflow {
     treeNode		    [2 0 16 15]
     visible		    0
     subviewer		    2
-    ssIdNumber		    423
+    ssIdNumber		    546
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18894,7 +18894,7 @@ Stateflow {
     treeNode		    [2 0 11 12]
     visible		    0
     subviewer		    2
-    ssIdNumber		    424
+    ssIdNumber		    547
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18907,7 +18907,7 @@ Stateflow {
     treeNode		    [2 0 13 10]
     visible		    0
     subviewer		    2
-    ssIdNumber		    425
+    ssIdNumber		    548
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -18920,7 +18920,7 @@ Stateflow {
     treeNode		    [2 0 8 13]
     visible		    0
     subviewer		    2
-    ssIdNumber		    426
+    ssIdNumber		    549
     type		    OR_STATE
     decomposition	    CLUSTER_STATE
   }
@@ -19245,7 +19245,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    2
-    ssIdNumber		    432
+    ssIdNumber		    555
   }
   transition {
     id			    37
@@ -19269,7 +19269,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    2
-    ssIdNumber		    430
+    ssIdNumber		    553
   }
   transition {
     id			    38
@@ -19293,7 +19293,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    428
+    ssIdNumber		    551
   }
   transition {
     id			    39
@@ -19315,7 +19315,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    427
+    ssIdNumber		    550
   }
   transition {
     id			    40
@@ -19339,7 +19339,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    453
+    ssIdNumber		    576
   }
   transition {
     id			    41
@@ -19363,7 +19363,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    429
+    ssIdNumber		    552
   }
   transition {
     id			    42
@@ -19387,7 +19387,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    431
+    ssIdNumber		    554
   }
   transition {
     id			    43
@@ -19411,7 +19411,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    2
-    ssIdNumber		    434
+    ssIdNumber		    557
   }
   transition {
     id			    44
@@ -19435,7 +19435,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    435
+    ssIdNumber		    558
   }
   transition {
     id			    45
@@ -19459,7 +19459,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    3
-    ssIdNumber		    436
+    ssIdNumber		    559
   }
   transition {
     id			    46
@@ -19483,7 +19483,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    433
+    ssIdNumber		    556
   }
   transition {
     id			    47
@@ -19507,7 +19507,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    2
-    ssIdNumber		    438
+    ssIdNumber		    561
   }
   transition {
     id			    48
@@ -19531,7 +19531,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    437
+    ssIdNumber		    560
   }
   transition {
     id			    49
@@ -19555,7 +19555,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    2
-    ssIdNumber		    440
+    ssIdNumber		    563
   }
   transition {
     id			    50
@@ -19579,7 +19579,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    4
-    ssIdNumber		    442
+    ssIdNumber		    565
   }
   transition {
     id			    51
@@ -19603,7 +19603,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    439
+    ssIdNumber		    562
   }
   transition {
     id			    52
@@ -19627,7 +19627,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    3
-    ssIdNumber		    441
+    ssIdNumber		    564
   }
   transition {
     id			    53
@@ -19651,7 +19651,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    450
+    ssIdNumber		    573
   }
   transition {
     id			    54
@@ -19675,7 +19675,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    451
+    ssIdNumber		    574
   }
   transition {
     id			    55
@@ -19699,7 +19699,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    2
-    ssIdNumber		    447
+    ssIdNumber		    570
   }
   transition {
     id			    56
@@ -19723,7 +19723,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    452
+    ssIdNumber		    575
   }
   transition {
     id			    57
@@ -19747,7 +19747,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    443
+    ssIdNumber		    566
   }
   transition {
     id			    58
@@ -19771,7 +19771,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    446
+    ssIdNumber		    569
   }
   transition {
     id			    59
@@ -19795,7 +19795,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    3
-    ssIdNumber		    445
+    ssIdNumber		    568
   }
   transition {
     id			    60
@@ -19819,7 +19819,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    1
-    ssIdNumber		    448
+    ssIdNumber		    571
   }
   transition {
     id			    61
@@ -19843,7 +19843,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    2
-    ssIdNumber		    444
+    ssIdNumber		    567
   }
   transition {
     id			    62
@@ -19867,7 +19867,7 @@ Stateflow {
       sticky		      BOTH_STICK
     }
     executionOrder	    2
-    ssIdNumber		    449
+    ssIdNumber		    572
   }
   instance {
     id			    63
@@ -19925,112 +19925,115 @@ Stateflow {
       "decaying TransientFreq sinusoid for the first 30 ms of each new contact.\n% The reaction decelerates the ball (b"
       "ounce); HapticsOn=0 zeroes the commanded\n% force but keeps the visual bounce. Fmax is hard-clamped at 45 N.\n%\n"
       "% Units: Target Table and lengths in the Load Table are cm (converted to m\n% here); KINdata hand position/veloc"
-      "ity are m, m/s, global frame; forces N.\n\npersistent s v prev_pen t_contact have_contact initd rngstate\nif ise"
-      "mpty(initd)\n    s = 0; v = 0; initd = 1;\n    prev_pen = [0 0]; t_contact = [1e9 1e9]; have_contact = [0 0];\n "
-      "   rngstate = mod(abs(seed), 4294967296);\n    if rngstate <= 0; rngstate = 12345; end\nend\n\ndt = 0.001;\ng  ="
-      " 9.81;\n\n% ---- per-trial timing for the chart (sampled by Stateflow at state entry).\n% R2013a chart codegen c"
-      "annot lower rand()/boolean arithmetic, so the random\n% release delay and the zero-timeout guard are computed he"
-      "re instead. LCG\n% seeded from Dexterit-E's 'seed' tag, so the protocol seed option holds.\nrngstate = mod(16645"
-      "25 * rngstate + 1013904223, 4294967296);\nu = rngstate / 4294967296;\ntr = max(1, min(100, round(tp_row)));\ndmi"
-      "n = TP_Table(tr, 5);\ndmax = TP_Table(tr, 6);\nif dmax > dmin\n    delay_ms = dmin + (dmax - dmin) * u;\nelse\n "
-      "   delay_ms = dmin;\nend\nif delay_ms < 0; delay_ms = 0; end\ntimeout_ms = TP_Table(tr, 7);\nif timeout_ms <= 0;"
-      " timeout_ms = 10000; end\n% AskQuestion TP column (8): 1 = chart enters QUESTION after RINGDOWN.\n% Old 7-column"
-      " protocols read 0 here -> question never shown.\nask_q = 0;\nif TP_Table(tr, 8) > 0.5; ask_q = 1; end\n\nvcodes "
-      "     = zeros(17, 70);\nhand_forces = zeros(4, 1);\n\n% ---- parameters -----------------------------------------"
-      "-------------------\nhr = max(1, min(32, round(home_row)));\nbr = max(1, min(32, round(ball_row)));\nlr = max(1,"
-      " min(20, round(load_row)));\n\nm_b    = Load_Table(lr, 1);\nr_b    = Load_Table(lr, 2) * 0.01;\ntheta  = Load_Ta"
-      "ble(lr, 3) * pi / 180;\nLslope = Load_Table(lr, 4) * 0.01;\ncrr    = Load_Table(lr, 6);\nkc     = Load_Table(lr,"
-      " 7);\nbc     = Load_Table(lr, 8);\nFmax   = Load_Table(lr, 9);\nhapt   = Load_Table(lr, 10);\ntamp   = Load_Tabl"
-      "e(lr, 11);\ntfreq  = Load_Table(lr, 12);\nrdraw  = Load_Table(lr, 13) * 0.01;   % drawn radius; 0 -> same as phy"
-      "sics\noccl   = Load_Table(lr, 14) * 0.01;   % ball hidden once s >= occl; 0 = never\n                           "
-      "           % (SPIDAR paper occluder; v2 protocols\n                                      % set it to SlopeLength"
-      " = hide at exit)\n\n% Defaults so an all-zero Load row stays safe and visible\nif m_b <= 0;    m_b = 0.2;     en"
-      "d\nif r_b <= 0;    r_b = 0.03;    end\nif rdraw <= 0;  rdraw = r_b;   end   % SPIDAR-style size illusion: the dr"
-      "awn\n                                     % ball may differ from the contact ball\nif Lslope <= 0; Lslope = 0.20"
-      "; end\nif kc <= 0;     kc = 2000;     end\nif Fmax <= 0;   Fmax = 20;     end\nif Fmax > 45;   Fmax = 45;     en"
-      "d   % hardware envelope hard clamp\nif tfreq < 50;  tfreq = 150;   end\n\nr_h = Task_Wide(1) * 0.01;\nif r_h <= "
-      "0; r_h = 0.02; end\n\n% ---- geometry (global metres; Target_Table is global cm on the target) -----\ntx  = Targ"
-      "et_Table(br, 1) * 0.01;\nty  = Target_Table(br, 2) * 0.01;\nhx0 = Target_Table(hr, 1) * 0.01;\nhy0 = Target_Tabl"
-      "e(hr, 2) * 0.01;\ndx = hx0 - tx; dy = hy0 - ty;\ndd = sqrt(dx*dx + dy*dy);\nif dd < 1e-6; dd = 1; end\nux = dx /"
-      " dd; uy = dy / dd;\n\n% ---- hand state: BOTH hands can strike the ball (row 1 = robot 1, row 2 =\n% robot 2; an"
-      " absent robot reads position (0,0), far from the track, so its\n% penetration never goes positive) -------------"
-      "--------------------------\nhpx = [KINdata(1, 23) KINdata(2, 23)];\nhpy = [KINdata(1, 24) KINdata(2, 24)];\n\n% "
-      "---- physics ----------------------------------------------------------------\nFxh = [0 0]; Fyh = [0 0]; pen = 0"
-      ";\nif phase < 1.5 || phase > 2.5\n    % phase 0: hidden/reset. phase 1: parked at slope top.\n    % phase 3: que"
-      "stion - no ball, no physics, no forces.\n    s = 0; v = 0;\n    prev_pen = [0 0]; have_contact = [0 0]; t_contac"
-      "t = [1e9 1e9];\nelse\n    a = 0;\n    if s < Lslope\n        a = a + (5/7) * g * sin(theta);   % downhill along "
-      "+u while on the slope\n    end\n    if v > 1e-4\n        a = a - crr * g;\n    elseif v < -1e-4\n        a = a +"
-      " crr * g;\n    end\n\n    bxp = tx + ux * s; byp = ty + uy * s;\n    for h = 1:2\n        rx = hpx(h) - bxp; ry "
-      "= hpy(h) - byp;\n        dist = sqrt(rx*rx + ry*ry);\n        if dist < 1e-6; dist = 1e-6; end\n        penh = ("
-      "r_b + r_h) - dist;\n\n        if penh > 0\n            dpen = (penh - prev_pen(h)) / dt;\n            fmag = kc "
-      "* penh + bc * dpen;\n            if fmag < 0; fmag = 0; end\n            if have_contact(h) == 0\n              "
-      "  have_contact(h) = 1;\n                t_contact(h) = 0;    % new contact: restart transient\n            end\n"
-      "            if t_contact(h) < 0.03 && tamp > 0\n                fmag = fmag + tamp * exp(-t_contact(h) / 0.01) *"
-      " sin(2 * pi * tfreq * t_contact(h));\n                if fmag < 0; fmag = 0; end\n            end\n            i"
-      "f fmag > Fmax; fmag = Fmax; end\n            nx = rx / dist; ny = ry / dist;\n            Fxh(h) = fmag * nx; Fy"
-      "h(h) = fmag * ny;\n            % equal and opposite on the ball, projected on the rail\n            a = a - (Fxh"
-      "(h) * ux + Fyh(h) * uy) / m_b;\n        else\n            have_contact(h) = 0;\n        end\n        t_contact(h"
-      ") = t_contact(h) + dt;\n        prev_pen(h) = penh;\n        if penh > pen; pen = penh; end\n    end\n\n    v = "
-      "v + a * dt;\n    s = s + v * dt;\n    if s < 0\n        s = 0; v = -0.2 * v;   % cannot leave the top of the slo"
-      "pe\n    end\nend\n\n% ---- haptics gate (visual bounce unaffected) --------------------------------\nif hapt < 0"
-      ".5\n    Fxh = [0 0]; Fyh = [0 0];\nend\nhand_forces(1) = Fxh(1); hand_forces(2) = Fyh(1);\nhand_forces(3) = Fxh("
-      "2); hand_forces(4) = Fyh(2);\nFx = Fxh(1) + Fxh(2);               % total contact force, for the log\nFy = Fyh(1"
-      ") + Fyh(2);\n\n% ---- VCODEs (subject display mock, lateral slope) ---------------------------\n% Rows: 1 flat r"
-      "un-out (darkest), 2-5 slope bar (4 shaded segments, lightest\n% at the top), 6 slope-foot tick, 7 home ring (hol"
-      "low; green when the hand is\n% inside the home target), 8 ball (yellow; flashes white during contact),\n% 9 ball"
-      " highlight. Track and ring are always visible; the ball exists only\n% during RELEASE_WAIT/ROLLING (phase > 0). "
-      "The home target's filled circle is\n% suppressed in the protocol via VisRadius = 0 (LogRadius still defines the\n"
-      "% logical zone and this ring's radius).\nshow = 0;\nif phase > 0.5 && phase < 2.5; show = 1; end\n% Occluder: on"
-      "ce travel reaches occl the ball (and highlight) vanish, like\n% the paper the SPIDAR experimenter taped over the"
-      " screen. Contact still\n% happens unseen; the flash colours become irrelevant while hidden.\nbshow = show;\nif o"
-      "ccl > 0 && s >= occl; bshow = 0; end\n\nringr = Target_Table(hr, 4) * 0.01;\nif ringr <= 0; ringr = 0.015; end\n"
-      "\nfootx = tx + ux * Lslope;  footy = ty + uy * Lslope;\nflat_len = (dd - ringr - 0.005) - Lslope;\nif flat_len <"
-      " 0; flat_len = 0; end\n\nbarw = 0.02;\n\nvcodes(1, 1)  = 4;                 % flat run-out: foot -> ring edge\nv"
-      "codes(1, 2)  = 1;\nvcodes(1, 3)  = footx;\nvcodes(1, 4)  = footy;\nvcodes(1, 5)  = 3158064;           % 0x303030"
-      "\nvcodes(1, 6)  = 3158064;\nvcodes(1, 7)  = barw;\nvcodes(1, 9)  = 100;\nvcodes(1, 10) = ux * flat_len;\nvcodes("
-      "1, 11) = uy * flat_len;\n\nsegc = [5921370 5197647 4473924 3750201];   % 0x5A5A5A -> 0x393939\nseg  = Lslope / 4"
-      ";\nfor i = 1:4\n    vcodes(1+i, 1)  = 4;\n    vcodes(1+i, 2)  = 1;\n    vcodes(1+i, 3)  = tx + ux * seg * (i - 1"
-      ");\n    vcodes(1+i, 4)  = ty + uy * seg * (i - 1);\n    vcodes(1+i, 5)  = segc(i);\n    vcodes(1+i, 6)  = segc(i"
-      ");\n    vcodes(1+i, 7)  = barw;\n    vcodes(1+i, 9)  = 100;\n    vcodes(1+i, 10) = ux * seg;\n    vcodes(1+i, 11"
-      ") = uy * seg;\nend\n\npx = -uy; py = ux;                 % slope-foot tick, perpendicular to rail\nvcodes(6, 1) "
-      " = 4;\nvcodes(6, 2)  = 1;\nvcodes(6, 3)  = footx - px * 0.014;\nvcodes(6, 4)  = footy - py * 0.014;\nvcodes(6, 5"
-      ")  = 13158600;          % 0xC8C8C8\nvcodes(6, 6)  = 13158600;\nvcodes(6, 7)  = 0.0025;\nvcodes(6, 9)  = 100;\nvc"
-      "odes(6, 10) = px * 0.028;\nvcodes(6, 11) = py * 0.028;\n\nringc = 16777215;                  % white; green whil"
-      "e the hand is at home\nif hand_in(hr) > 0.5\n    ringc = 3066993;               % 0x2ECC71\nend\nvcodes(7, 1)  ="
-      " 1;                 % home ring (hollow circle)\nvcodes(7, 2)  = 1;\nvcodes(7, 3)  = hx0;\nvcodes(7, 4)  = hy0;\n"
-      "vcodes(7, 5)  = 16777216;          % no fill\nvcodes(7, 6)  = ringc;\nvcodes(7, 7)  = 0.003;\nvcodes(7, 9)  = 10"
-      "0;\nvcodes(7, 10) = ringr;\n\nbx = tx + ux * s; by = ty + uy * s;\nballc = 16106818;                  % 0xF5C542"
-      " yellow\nhilc  = 16774080;                  % 0xFFF3C0 warm white highlight\nif pen > 0\n    ballc = 16777215;  "
-      "            % contact flash: white ball,\n    hilc  = 16113824;              % 0xF5E0A0 pale yellow highlight\ne"
-      "nd\nvcodes(8, 1)  = 1;                 % ball (drawn radius; physics stays r_b)\nvcodes(8, 2)  = bshow;\nvcodes("
-      "8, 3)  = bx;\nvcodes(8, 4)  = by;\nvcodes(8, 5)  = ballc;\nvcodes(8, 6)  = -2147483648;       % no stroke colour"
-      "\nvcodes(8, 7)  = 0;\nvcodes(8, 9)  = 100;\nvcodes(8, 10) = rdraw;\n\nvcodes(9, 1)  = 1;                 % highl"
-      "ight, upper-left of the ball centre\nvcodes(9, 2)  = bshow;\nvcodes(9, 3)  = bx - 0.35 * rdraw;\nvcodes(9, 4)  ="
-      " by + 0.35 * rdraw;\nvcodes(9, 5)  = hilc;\nvcodes(9, 6)  = -2147483648;\nvcodes(9, 7)  = 0;\nvcodes(9, 9)  = 10"
-      "0;\nvcodes(9, 10) = 0.3 * rdraw;\n\nif s > dd + 0.6\n    vcodes(8, 2) = 0;              % rolled far out of the "
-      "scene\n    vcodes(9, 2) = 0;\nend\n\n% ---- question display (phase 3): \"which ball felt heavier?\" -----------"
-      "------\n% Rows 10-17: two dwell-select zones at Target Table rows 3 (FIRST) and 4\n% (SECOND) with the digits 1 "
-      "and 2 drawn inside as bar segments. A zone goes\n% green while the hand is inside it (dwell progress is in the c"
-      "hart). The\n% chart's zone rows are hardcoded to 3/4 to match.\nqshow = 0;\nif phase > 2.5; qshow = 1; end\n\nz1"
-      "x = Target_Table(3, 1) * 0.01;  z1y = Target_Table(3, 2) * 0.01;\nz2x = Target_Table(4, 1) * 0.01;  z2y = Target"
-      "_Table(4, 2) * 0.01;\nzr  = Target_Table(3, 3) * 0.01;          % drawn radius (VisRadius col)\nif zr <= 0; zr ="
-      " 0.025; end\n\nzf1 = 3158064; zf2 = 3158064;             % 0x303030 idle fill\nif hand_in(3) > 0.5; zf1 = 306699"
-      "3; end   % 0x2ECC71 while hand inside\nif hand_in(4) > 0.5; zf2 = 3066993; end\n\nfor q = 1:2\n    if q == 1; qx"
-      " = z1x; qy = z1y; qf = zf1; else qx = z2x; qy = z2y; qf = zf2; end\n    vcodes(9+q, 1)  = 1;                  % "
-      "zone circle, white outline\n    vcodes(9+q, 2)  = qshow;\n    vcodes(9+q, 3)  = qx;\n    vcodes(9+q, 4)  = qy;\n"
-      "    vcodes(9+q, 5)  = qf;\n    vcodes(9+q, 6)  = 16777215;\n    vcodes(9+q, 7)  = 0.002;\n    vcodes(9+q, 9)  = "
-      "100;\n    vcodes(9+q, 10) = zr;\nend\n\ndh  = 0.014;                              % digit half-height\ndwd = 0.0"
-      "08;                              % digit half-width\ndbw = 0.0035;                             % digit bar width"
-      "\ndc  = 16777215;                           % white\n% digit \"1\" in zone 1: a single vertical bar\nvcodes(12, "
-      "1)  = 4;  vcodes(12, 2) = qshow;\nvcodes(12, 3)  = z1x;        vcodes(12, 4)  = z1y - dh;\nvcodes(12, 5)  = dc; "
-      "        vcodes(12, 6)  = dc;\nvcodes(12, 7)  = dbw;        vcodes(12, 9)  = 100;\nvcodes(12, 10) = 0;          v"
-      "codes(12, 11) = 2 * dh;\n% digit \"2\" in zone 2: top, upper-right, middle, lower-left, bottom bars\nd2 = [ -dwd"
-      ",  dh,  2*dwd,     0;\n        dwd,  dh,      0,   -dh;\n       -dwd,   0,  2*dwd,     0;\n       -dwd,   0,    "
-      "  0,   -dh;\n       -dwd, -dh,  2*dwd,     0];\nfor q = 1:5\n    vcodes(12+q, 1)  = 4;  vcodes(12+q, 2) = qshow;"
-      "\n    vcodes(12+q, 3)  = z2x + d2(q, 1);  vcodes(12+q, 4)  = z2y + d2(q, 2);\n    vcodes(12+q, 5)  = dc;        "
-      "      vcodes(12+q, 6)  = dc;\n    vcodes(12+q, 7)  = dbw;             vcodes(12+q, 9)  = 100;\n    vcodes(12+q, "
-      "10) = d2(q, 3);        vcodes(12+q, 11) = d2(q, 4);\nend\n\nball_log  = [bx; by; v; pen; Fx; Fy; phase; s];\npen"
-      "_out   = pen;\nspeed_out = v;\nif speed_out < 0; speed_out = -speed_out; end\n"
+      "ity are m, m/s, global frame; forces N.\n\npersistent s v prev_pen t_contact have_contact occluded initd rngstat"
+      "e\nif isempty(initd)\n    s = 0; v = 0; occluded = 0; initd = 1;\n    prev_pen = [0 0]; t_contact = [1e9 1e9]; h"
+      "ave_contact = [0 0];\n    rngstate = mod(abs(seed), 4294967296);\n    if rngstate <= 0; rngstate = 12345; end\ne"
+      "nd\n\ndt = 0.001;\ng  = 9.81;\n\n% ---- per-trial timing for the chart (sampled by Stateflow at state entry).\n%"
+      " R2013a chart codegen cannot lower rand()/boolean arithmetic, so the random\n% release delay and the zero-timeou"
+      "t guard are computed here instead. LCG\n% seeded from Dexterit-E's 'seed' tag, so the protocol seed option holds"
+      ".\nrngstate = mod(1664525 * rngstate + 1013904223, 4294967296);\nu = rngstate / 4294967296;\ntr = max(1, min(100"
+      ", round(tp_row)));\ndmin = TP_Table(tr, 5);\ndmax = TP_Table(tr, 6);\nif dmax > dmin\n    delay_ms = dmin + (dma"
+      "x - dmin) * u;\nelse\n    delay_ms = dmin;\nend\nif delay_ms < 0; delay_ms = 0; end\ntimeout_ms = TP_Table(tr, 7"
+      ");\nif timeout_ms <= 0; timeout_ms = 10000; end\n% AskQuestion TP column (8): 1 = chart enters QUESTION after RI"
+      "NGDOWN.\n% Old 7-column protocols read 0 here -> question never shown.\nask_q = 0;\nif TP_Table(tr, 8) > 0.5; as"
+      "k_q = 1; end\n\nvcodes      = zeros(17, 70);\nhand_forces = zeros(4, 1);\n\n% ---- parameters ------------------"
+      "------------------------------------------\nhr = max(1, min(32, round(home_row)));\nbr = max(1, min(32, round(ba"
+      "ll_row)));\nlr = max(1, min(20, round(load_row)));\n\nm_b    = Load_Table(lr, 1);\nr_b    = Load_Table(lr, 2) * "
+      "0.01;\ntheta  = Load_Table(lr, 3) * pi / 180;\nLslope = Load_Table(lr, 4) * 0.01;\ncrr    = Load_Table(lr, 6);\n"
+      "kc     = Load_Table(lr, 7);\nbc     = Load_Table(lr, 8);\nFmax   = Load_Table(lr, 9);\nhapt   = Load_Table(lr, 1"
+      "0);\ntamp   = Load_Table(lr, 11);\ntfreq  = Load_Table(lr, 12);\nrdraw  = Load_Table(lr, 13) * 0.01;   % drawn r"
+      "adius; 0 -> same as physics\noccl   = Load_Table(lr, 14) * 0.01;   % ball hidden once s >= occl; 0 = never\n    "
+      "                                  % (SPIDAR paper occluder; v2 protocols\n                                      "
+      "% set it to SlopeLength = hide at exit)\n\n% Defaults so an all-zero Load row stays safe and visible\nif m_b <= "
+      "0;    m_b = 0.2;     end\nif r_b <= 0;    r_b = 0.03;    end\nif rdraw <= 0;  rdraw = r_b;   end   % SPIDAR-styl"
+      "e size illusion: the drawn\n                                     % ball may differ from the contact ball\nif Lsl"
+      "ope <= 0; Lslope = 0.20; end\nif kc <= 0;     kc = 2000;     end\nif Fmax <= 0;   Fmax = 20;     end\nif Fmax > "
+      "45;   Fmax = 45;     end   % hardware envelope hard clamp\nif tfreq < 50;  tfreq = 150;   end\n\nr_h = Task_Wide"
+      "(1) * 0.01;\nif r_h <= 0; r_h = 0.02; end\n\n% ---- geometry (global metres; Target_Table is global cm on the ta"
+      "rget) -----\ntx  = Target_Table(br, 1) * 0.01;\nty  = Target_Table(br, 2) * 0.01;\nhx0 = Target_Table(hr, 1) * 0"
+      ".01;\nhy0 = Target_Table(hr, 2) * 0.01;\ndx = hx0 - tx; dy = hy0 - ty;\ndd = sqrt(dx*dx + dy*dy);\nif dd < 1e-6;"
+      " dd = 1; end\nux = dx / dd; uy = dy / dd;\n\n% ---- hand state: BOTH hands can strike the ball (row 1 = robot 1,"
+      " row 2 =\n% robot 2; an absent robot reads position (0,0), far from the track, so its\n% penetration never goes "
+      "positive) ---------------------------------------\nhpx = [KINdata(1, 23) KINdata(2, 23)];\nhpy = [KINdata(1, 24)"
+      " KINdata(2, 24)];\n\n% ---- physics ----------------------------------------------------------------\nFxh = [0 0"
+      "]; Fyh = [0 0]; pen = 0;\nif phase < 1.5 || phase > 2.5\n    % phase 0: hidden/reset. phase 1: parked at slope t"
+      "op.\n    % phase 3: question - no ball, no physics, no forces.\n    s = 0; v = 0; occluded = 0;\n    prev_pen = "
+      "[0 0]; have_contact = [0 0]; t_contact = [1e9 1e9];\nelse\n    a = 0;\n    if s < Lslope\n        a = a + (5/7) "
+      "* g * sin(theta);   % downhill along +u while on the slope\n    end\n    if v > 1e-4\n        a = a - crr * g;\n"
+      "    elseif v < -1e-4\n        a = a + crr * g;\n    end\n\n    bxp = tx + ux * s; byp = ty + uy * s;\n    for h "
+      "= 1:2\n        rx = hpx(h) - bxp; ry = hpy(h) - byp;\n        dist = sqrt(rx*rx + ry*ry);\n        if dist < 1e-"
+      "6; dist = 1e-6; end\n        penh = (r_b + r_h) - dist;\n\n        if penh > 0\n            dpen = (penh - prev_"
+      "pen(h)) / dt;\n            fmag = kc * penh + bc * dpen;\n            if fmag < 0; fmag = 0; end\n            if"
+      " have_contact(h) == 0\n                have_contact(h) = 1;\n                t_contact(h) = 0;    % new contact:"
+      " restart transient\n            end\n            if t_contact(h) < 0.03 && tamp > 0\n                fmag = fmag"
+      " + tamp * exp(-t_contact(h) / 0.01) * sin(2 * pi * tfreq * t_contact(h));\n                if fmag < 0; fmag = 0"
+      "; end\n            end\n            if fmag > Fmax; fmag = Fmax; end\n            nx = rx / dist; ny = ry / dist"
+      ";\n            Fxh(h) = fmag * nx; Fyh(h) = fmag * ny;\n            % equal and opposite on the ball, projected "
+      "on the rail\n            a = a - (Fxh(h) * ux + Fyh(h) * uy) / m_b;\n        else\n            have_contact(h) ="
+      " 0;\n        end\n        t_contact(h) = t_contact(h) + dt;\n        prev_pen(h) = penh;\n        if penh > pen;"
+      " pen = penh; end\n    end\n\n    v = v + a * dt;\n    s = s + v * dt;\n    if s < 0\n        s = 0; v = -0.2 * v"
+      ";   % cannot leave the top of the slope\n    end\nend\n\n% ---- haptics gate (visual bounce unaffected) --------"
+      "------------------------\nif hapt < 0.5\n    Fxh = [0 0]; Fyh = [0 0];\nend\nhand_forces(1) = Fxh(1); hand_force"
+      "s(2) = Fyh(1);\nhand_forces(3) = Fxh(2); hand_forces(4) = Fyh(2);\nFx = Fxh(1) + Fxh(2);               % total c"
+      "ontact force, for the log\nFy = Fyh(1) + Fyh(2);\n\n% ---- VCODEs (subject display mock, lateral slope) --------"
+      "-------------------\n% Rows: 1 flat run-out (darkest), 2-5 slope bar (4 shaded segments, lightest\n% at the top)"
+      ", 6 slope-foot tick, 7 home ring (hollow; green when the hand is\n% inside the home target), 8 ball (yellow; fla"
+      "shes white during contact),\n% 9 ball highlight. Track and ring are always visible; the ball exists only\n% duri"
+      "ng RELEASE_WAIT/ROLLING (phase > 0). The home target's filled circle is\n% suppressed in the protocol via VisRad"
+      "ius = 0 (LogRadius still defines the\n% logical zone and this ring's radius).\nshow = 0;\nif phase > 0.5 && phas"
+      "e < 2.5; show = 1; end\n% Occluder: once travel reaches occl the ball (and highlight) vanish, like\n% the paper "
+      "the SPIDAR experimenter taped over the screen. Contact still\n% happens unseen. LATCHED: a rebound back past the"
+      " threshold must not\n% redisplay the ball - its bounce speed covaries with the condition and\n% would be a visua"
+      "l cue right before the 2AFC question. Cleared on the\n% phase reset above (every trial starts unoccluded).\nif o"
+      "ccl > 0 && s >= occl; occluded = 1; end\nbshow = show;\nif occluded > 0.5; bshow = 0; end\n\nringr = Target_Tabl"
+      "e(hr, 4) * 0.01;\nif ringr <= 0; ringr = 0.015; end\n\nfootx = tx + ux * Lslope;  footy = ty + uy * Lslope;\nfla"
+      "t_len = (dd - ringr - 0.005) - Lslope;\nif flat_len < 0; flat_len = 0; end\n\nbarw = 0.02;\n\nvcodes(1, 1)  = 4;"
+      "                 % flat run-out: foot -> ring edge\nvcodes(1, 2)  = 1;\nvcodes(1, 3)  = footx;\nvcodes(1, 4)  = "
+      "footy;\nvcodes(1, 5)  = 3158064;           % 0x303030\nvcodes(1, 6)  = 3158064;\nvcodes(1, 7)  = barw;\nvcodes(1"
+      ", 9)  = 100;\nvcodes(1, 10) = ux * flat_len;\nvcodes(1, 11) = uy * flat_len;\n\nsegc = [5921370 5197647 4473924 "
+      "3750201];   % 0x5A5A5A -> 0x393939\nseg  = Lslope / 4;\nfor i = 1:4\n    vcodes(1+i, 1)  = 4;\n    vcodes(1+i, 2"
+      ")  = 1;\n    vcodes(1+i, 3)  = tx + ux * seg * (i - 1);\n    vcodes(1+i, 4)  = ty + uy * seg * (i - 1);\n    vco"
+      "des(1+i, 5)  = segc(i);\n    vcodes(1+i, 6)  = segc(i);\n    vcodes(1+i, 7)  = barw;\n    vcodes(1+i, 9)  = 100;"
+      "\n    vcodes(1+i, 10) = ux * seg;\n    vcodes(1+i, 11) = uy * seg;\nend\n\npx = -uy; py = ux;                 % "
+      "slope-foot tick, perpendicular to rail\nvcodes(6, 1)  = 4;\nvcodes(6, 2)  = 1;\nvcodes(6, 3)  = footx - px * 0.0"
+      "14;\nvcodes(6, 4)  = footy - py * 0.014;\nvcodes(6, 5)  = 13158600;          % 0xC8C8C8\nvcodes(6, 6)  = 1315860"
+      "0;\nvcodes(6, 7)  = 0.0025;\nvcodes(6, 9)  = 100;\nvcodes(6, 10) = px * 0.028;\nvcodes(6, 11) = py * 0.028;\n\nr"
+      "ingc = 16777215;                  % white; green while the hand is at home\nif hand_in(hr) > 0.5\n    ringc = 30"
+      "66993;               % 0x2ECC71\nend\nvcodes(7, 1)  = 1;                 % home ring (hollow circle)\nvcodes(7, "
+      "2)  = 1;\nvcodes(7, 3)  = hx0;\nvcodes(7, 4)  = hy0;\nvcodes(7, 5)  = 16777216;          % no fill\nvcodes(7, 6)"
+      "  = ringc;\nvcodes(7, 7)  = 0.003;\nvcodes(7, 9)  = 100;\nvcodes(7, 10) = ringr;\n\nbx = tx + ux * s; by = ty + "
+      "uy * s;\nballc = 16106818;                  % 0xF5C542 yellow\nhilc  = 16774080;                  % 0xFFF3C0 war"
+      "m white highlight\nif pen > 0\n    ballc = 16777215;              % contact flash: white ball,\n    hilc  = 1611"
+      "3824;              % 0xF5E0A0 pale yellow highlight\nend\nvcodes(8, 1)  = 1;                 % ball (drawn radiu"
+      "s; physics stays r_b)\nvcodes(8, 2)  = bshow;\nvcodes(8, 3)  = bx;\nvcodes(8, 4)  = by;\nvcodes(8, 5)  = ballc;\n"
+      "vcodes(8, 6)  = -2147483648;       % no stroke colour\nvcodes(8, 7)  = 0;\nvcodes(8, 9)  = 100;\nvcodes(8, 10) ="
+      " rdraw;\n\nvcodes(9, 1)  = 1;                 % highlight, upper-left of the ball centre\nvcodes(9, 2)  = bshow;"
+      "\nvcodes(9, 3)  = bx - 0.35 * rdraw;\nvcodes(9, 4)  = by + 0.35 * rdraw;\nvcodes(9, 5)  = hilc;\nvcodes(9, 6)  ="
+      " -2147483648;\nvcodes(9, 7)  = 0;\nvcodes(9, 9)  = 100;\nvcodes(9, 10) = 0.3 * rdraw;\n\nif s > dd + 0.6\n    vc"
+      "odes(8, 2) = 0;              % rolled far out of the scene\n    vcodes(9, 2) = 0;\nend\n\n% ---- question displa"
+      "y (phase 3): \"which ball felt heavier?\" -----------------\n% Rows 10-17: two dwell-select zones at Target Tabl"
+      "e rows 3 (FIRST) and 4\n% (SECOND) with the digits 1 and 2 drawn inside as bar segments. A zone goes\n% green wh"
+      "ile the hand is inside it (dwell progress is in the chart). The\n% chart's zone rows are hardcoded to 3/4 to mat"
+      "ch.\nqshow = 0;\nif phase > 2.5; qshow = 1; end\n\nz1x = Target_Table(3, 1) * 0.01;  z1y = Target_Table(3, 2) * "
+      "0.01;\nz2x = Target_Table(4, 1) * 0.01;  z2y = Target_Table(4, 2) * 0.01;\nzr  = Target_Table(3, 3) * 0.01;     "
+      "     % drawn radius (VisRadius col)\nif zr <= 0; zr = 0.025; end\n\nzf1 = 3158064; zf2 = 3158064;             % "
+      "0x303030 idle fill\nif hand_in(3) > 0.5; zf1 = 3066993; end   % 0x2ECC71 while hand inside\nif hand_in(4) > 0.5;"
+      " zf2 = 3066993; end\n\nfor q = 1:2\n    if q == 1; qx = z1x; qy = z1y; qf = zf1; else qx = z2x; qy = z2y; qf = z"
+      "f2; end\n    vcodes(9+q, 1)  = 1;                  % zone circle, white outline\n    vcodes(9+q, 2)  = qshow;\n "
+      "   vcodes(9+q, 3)  = qx;\n    vcodes(9+q, 4)  = qy;\n    vcodes(9+q, 5)  = qf;\n    vcodes(9+q, 6)  = 16777215;\n"
+      "    vcodes(9+q, 7)  = 0.002;\n    vcodes(9+q, 9)  = 100;\n    vcodes(9+q, 10) = zr;\nend\n\ndh  = 0.014;        "
+      "                      % digit half-height\ndwd = 0.008;                              % digit half-width\ndbw = 0"
+      ".0035;                             % digit bar width\ndc  = 16777215;                           % white\n% digit"
+      " \"1\" in zone 1: a single vertical bar\nvcodes(12, 1)  = 4;  vcodes(12, 2) = qshow;\nvcodes(12, 3)  = z1x;     "
+      "   vcodes(12, 4)  = z1y - dh;\nvcodes(12, 5)  = dc;         vcodes(12, 6)  = dc;\nvcodes(12, 7)  = dbw;        v"
+      "codes(12, 9)  = 100;\nvcodes(12, 10) = 0;          vcodes(12, 11) = 2 * dh;\n% digit \"2\" in zone 2: top, upper"
+      "-right, middle, lower-left, bottom bars\nd2 = [ -dwd,  dh,  2*dwd,     0;\n        dwd,  dh,      0,   -dh;\n   "
+      "    -dwd,   0,  2*dwd,     0;\n       -dwd,   0,      0,   -dh;\n       -dwd, -dh,  2*dwd,     0];\nfor q = 1:5\n"
+      "    vcodes(12+q, 1)  = 4;  vcodes(12+q, 2) = qshow;\n    vcodes(12+q, 3)  = z2x + d2(q, 1);  vcodes(12+q, 4)  = "
+      "z2y + d2(q, 2);\n    vcodes(12+q, 5)  = dc;              vcodes(12+q, 6)  = dc;\n    vcodes(12+q, 7)  = dbw;    "
+      "         vcodes(12+q, 9)  = 100;\n    vcodes(12+q, 10) = d2(q, 3);        vcodes(12+q, 11) = d2(q, 4);\nend\n\nb"
+      "all_log  = [bx; by; v; pen; Fx; Fy; phase; s];\npen_out   = pen;\nspeed_out = v;\nif speed_out < 0; speed_out = "
+      "-speed_out; end\n"
       editorLayout	      "100 M4x1[205 227 1080 733]"
     }
   }

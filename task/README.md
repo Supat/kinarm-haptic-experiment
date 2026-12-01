@@ -46,7 +46,11 @@ parameter tables passed at the lab):
   SPIDAR port; physics always uses BallRadius. **OccludeDist** (Load col 14)
   hides the ball (and highlight) once its travel reaches that distance from
   the slope top (0 = never) — the drawn version of SPIDAR's paper occluder;
-  physics and events are unaffected, contact simply happens unseen. During
+  physics and events are unaffected, contact simply happens unseen. The hide
+  is LATCHED (2026-12-01 build): a rebound back past the threshold does not
+  redisplay the ball — bounce speed covaries with the condition and would
+  be a visual cue before the 2AFC question; the latch clears on the phase
+  reset, so every trial starts unoccluded. During
   phase 3 Ball_Engine draws the two question zones (Target Table rows 3/4,
   VisRadius column = drawn size) with bar-segment digits 1 and 2, green
   while the hand is inside. The established visual design

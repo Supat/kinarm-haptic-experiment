@@ -31,7 +31,9 @@
     SPIDAR screen. The ball vanishes at the same spot every trial (no
     positional cue to the condition), arriving there at visibly different
     speeds (0.76/0.93/1.07 m/s); the last ~66/54/44 ms (low/normal/high)
-    and the impact itself are hidden. Contact is at s = 25 cm, so keep the
+    and the impact itself are hidden. Since the 2026-12-01 build the hide
+    is latched for the rest of the trial: the rebound does not bring the
+    ball back into view (bounce speed would be a condition cue). Contact is at s = 25 cm, so keep the
     value below 25; values ≤ 15 make the normal and high conditions
     visually identical (same slope angle — trajectories only diverge past
     the shorter slope's foot). The hiding point is protocol data: edit the

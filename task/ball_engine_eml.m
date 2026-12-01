@@ -17,9 +17,9 @@ function [vcodes, hand_forces, ball_log, pen_out, speed_out, delay_ms, timeout_m
 % Units: Target Table and lengths in the Load Table are cm (converted to m
 % here); KINdata hand position/velocity are m, m/s, global frame; forces N.
 
-persistent s v prev_pen t_contact have_contact initd rngstate
+persistent s v prev_pen t_contact have_contact occluded initd rngstate
 if isempty(initd)
-    s = 0; v = 0; initd = 1;
+    s = 0; v = 0; occluded = 0; initd = 1;
     prev_pen = [0 0]; t_contact = [1e9 1e9]; have_contact = [0 0];
     rngstate = mod(abs(seed), 4294967296);
     if rngstate <= 0; rngstate = 12345; end
@@ -109,7 +109,7 @@ Fxh = [0 0]; Fyh = [0 0]; pen = 0;
 if phase < 1.5 || phase > 2.5
     % phase 0: hidden/reset. phase 1: parked at slope top.
     % phase 3: question - no ball, no physics, no forces.
-    s = 0; v = 0;
+    s = 0; v = 0; occluded = 0;
     prev_pen = [0 0]; have_contact = [0 0]; t_contact = [1e9 1e9];
 else
     a = 0;
@@ -182,9 +182,13 @@ show = 0;
 if phase > 0.5 && phase < 2.5; show = 1; end
 % Occluder: once travel reaches occl the ball (and highlight) vanish, like
 % the paper the SPIDAR experimenter taped over the screen. Contact still
-% happens unseen; the flash colours become irrelevant while hidden.
+% happens unseen. LATCHED: a rebound back past the threshold must not
+% redisplay the ball - its bounce speed covaries with the condition and
+% would be a visual cue right before the 2AFC question. Cleared on the
+% phase reset above (every trial starts unoccluded).
+if occl > 0 && s >= occl; occluded = 1; end
 bshow = show;
-if occl > 0 && s >= occl; bshow = 0; end
+if occluded > 0.5; bshow = 0; end
 
 ringr = Target_Table(hr, 4) * 0.01;
 if ringr <= 0; ringr = 0.015; end
