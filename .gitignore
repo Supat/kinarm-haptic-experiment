@@ -22,6 +22,7 @@ data/
 !smoke/*.zip
 !debug/*.zip
 !testrun/*.zip
+!spidarv2exp/*.zip
 
 # Installers and licenses: never commit
 *.iso
