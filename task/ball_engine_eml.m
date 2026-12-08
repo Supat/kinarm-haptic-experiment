@@ -17,9 +17,9 @@ function [vcodes, hand_forces, ball_log, pen_out, speed_out, delay_ms, timeout_m
 % Units: Target Table and lengths in the Load Table are cm (converted to m
 % here); KINdata hand position/velocity are m, m/s, global frame; forces N.
 
-persistent s v prev_pen t_contact have_contact occluded initd rngstate
+persistent s v prev_pen t_contact have_contact occluded hit parked initd rngstate
 if isempty(initd)
-    s = 0; v = 0; occluded = 0; initd = 1;
+    s = 0; v = 0; occluded = 0; hit = 0; parked = 0; initd = 1;
     prev_pen = [0 0]; t_contact = [1e9 1e9]; have_contact = [0 0];
     rngstate = mod(abs(seed), 4294967296);
     if rngstate <= 0; rngstate = 12345; end
@@ -109,7 +109,7 @@ Fxh = [0 0]; Fyh = [0 0]; pen = 0;
 if phase < 1.5 || phase > 2.5
     % phase 0: hidden/reset. phase 1: parked at slope top.
     % phase 3: question - no ball, no physics, no forces.
-    s = 0; v = 0; occluded = 0;
+    s = 0; v = 0; occluded = 0; hit = 0; parked = 0;
     prev_pen = [0 0]; have_contact = [0 0]; t_contact = [1e9 1e9];
 else
     a = 0;
@@ -129,7 +129,8 @@ else
         if dist < 1e-6; dist = 1e-6; end
         penh = (r_b + r_h) - dist;
 
-        if penh > 0
+        if penh > 0 && parked < 0.5
+            hit = 1;
             dpen = (penh - prev_pen(h)) / dt;
             fmag = kc * penh + bc * dpen;
             if fmag < 0; fmag = 0; end
@@ -151,13 +152,24 @@ else
         end
         t_contact(h) = t_contact(h) + dt;
         prev_pen(h) = penh;
-        if penh > pen; pen = penh; end
+        if penh > pen && parked < 0.5; pen = penh; end
     end
 
+    % One impact per trial: after the ball has struck the hand and rebounded,
+    % the first time it stops (rolling resistance on the flat, or the apex of
+    % its climb back up the slope) it is PARKED - held still and inert until
+    % the phase reset. Without this, a rebound whose apex came before
+    % RINGDOWN's 300 ms settle window rolled back down and hit the hand a
+    % second time (spidar_v3 2026-12-01: 16 of 18 trials on the fastest rung,
+    % ~5 N at 0.6 s, unseen behind the occluder, before the 2AFC question).
+    vprev = v;
     v = v + a * dt;
+    if hit > 0.5 && pen <= 0 && vprev < 0 && v >= 0; parked = 1; end
+    if parked > 0.5; v = 0; end
     s = s + v * dt;
     if s < 0
         s = 0; v = -0.2 * v;   % cannot leave the top of the slope
+        if hit > 0.5; parked = 1; v = 0; end   % rebound reached the top: stay there
     end
 end
 

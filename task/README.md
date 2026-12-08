@@ -50,7 +50,12 @@ parameter tables passed at the lab):
   is LATCHED (2026-12-01 build): a rebound back past the threshold does not
   redisplay the ball — bounce speed covaries with the condition and would
   be a visual cue before the 2AFC question; the latch clears on the phase
-  reset, so every trial starts unoccluded. During
+  reset, so every trial starts unoccluded. **One impact per trial**
+  (2026-12-08 build): after the ball has struck the hand and rebounded, the
+  first time it stops (on the flat, or at the apex of its climb back up the
+  slope) it is parked — held still and inert until the phase reset — so it
+  can never roll back for a second hit (spidar_v3 pilot: 16 of 18 trials on
+  the fastest rung had an unseen ~5 N second impact at 0.6 s). During
   phase 3 Ball_Engine draws the two question zones (Target Table rows 3/4,
   VisRadius column = drawn size) with bar-segment digits 1 and 2, green
   while the hand is inside. The established visual design
