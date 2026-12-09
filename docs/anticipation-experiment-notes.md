@@ -68,6 +68,14 @@ Both fit the existing Stateflow chart: the release delay is a parameter in
 ROLLING, and a catch trial is a TP row with the contact force gain set to zero.
 Neither touches the psychometric design.
 
+**Implemented 2026-12-09 as `protocols/spidar_v3_ant.dtp`** (protocol only).
+Corrections to the paragraph above: the existing release delay holds the ball
+at the slope top *before* release (RELEASE_WAIT), so it does not change flight
+time; flight time is varied instead through slope angle/length and track
+length, with the angle solved for a constant contact speed. Catch trials use
+the Load column `HapticsOn = 0`. The occluder distance is crossed with flight
+time (5 or 12 cm hidden) to separate arrival-timed from vanish-triggered onset.
+
 ## 5. Measures to carry over
 
 Per trial, all ending at CONTACT_START (or the expected arrival on catch trials):

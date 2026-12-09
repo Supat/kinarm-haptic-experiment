@@ -50,6 +50,20 @@
     `use_repeat_trial_flag` to 0 and regenerate.
   - Requires the 2026-11-30 build (QUESTION chart, 14-col Load table,
     8-col TP table).
+- **spidar_v3_ant.dtp** — anticipation before impact (follow-up to v3, see
+  `docs/anticipation-experiment-notes.md`). **Generated — do not hand edit**;
+  run `py -3.12 -I protocols/make_spidar_v3_ant.py`. One constant contact
+  speed (0.916 m/s, the v3 standard) on every trial; what varies is the
+  flight time from release to contact, 0.38 / 0.43 / 0.51 / 0.64 / 0.74 s,
+  set by slope angle + length (39°/10 cm … 11°/33 cm) and by the track
+  length (Target row 2 = 30 cm, row 5 = 40 cm from home), crossed with two
+  occluder distances (ball hidden 5 or 12 cm before contact, ≈55 / 135 ms).
+  TPs 1–10 = the 10 conditions × 12; TPs 11–20 = the same with
+  `HapticsOn = 0` × 2 (catch trials, 14 %: impact withheld, CONTACT_START
+  still stamped at the expected arrival). No question, no pairing; 140
+  trials, seed 20261209. Needs the 2026-12-08 build. Row 5 (x = 17.75) is
+  untested on the lab display — if off-screen, change `TRACK2` and
+  regenerate (the angles depend on it).
 - **spidar_v3.dtp** — psychometric version. **Generated — do not hand
   edit**; run `py -3.12 -I protocols/make_spidar_v3.py`. The v2 pilot
   (2026-12-01) saturated: the three SPIDAR speeds are ±30 % around the
