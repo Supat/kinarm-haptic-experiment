@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: single column of three figures, each a hand-drawn SVG schematic; engineering-doc treatment */
+/* Layout: single column of figures, each a hand-drawn SVG schematic; engineering-doc treatment */
 :root{
   --bg:#f6f5f1; --panel:#ffffff; --fg:#20242a; --muted:#6b7177;
   --line:#d8d4cb; --accent:#d4700f; --accent-soft:rgba(212,112,15,.10);
@@ -38,6 +38,7 @@ h2{font-size:15px; font-weight:600; margin:0 0 4px; text-transform:uppercase; le
 h2 .n{color:var(--accent); margin-right:8px; font-family:var(--mono); font-weight:500}
 .fighead{margin-bottom:12px}
 .fighead p{margin:2px 0 0; font-size:13.5px; color:var(--muted)}
+section + section.sub{margin-top:-14px}
 /* SVG vocabulary */
 .box{fill:var(--bg); stroke:currentColor; stroke-width:1.3; rx:9}
 .box.hot{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.6}
@@ -68,17 +69,18 @@ footer p{margin:4px 0}
     <span class="chip"><b>e_clk = 1 kHz</b> → after(N, e_clk) = N ms</span>
     <span class="chip">C action language · <b>1-based</b> TP indexing</span>
     <span class="chip">TP[col] = current trial-protocol row</span>
+    <span class="chip"><b>14 states</b> · 25 transitions (2026-11-30)</span>
   </div>
 </header>
 
 <section>
 <div class="fighead">
   <h2><span class="n">1</span>Trial state machine (implemented)</h2>
-  <p>The full trial loop, in the built .dlm since 2026-11-24, revised 2026-11-27 to 8 states / 13 transitions — installed by <span style="font-family:var(--mono);font-size:12px">build_trial_logic.m</span>, physics in <span style="font-family:var(--mono);font-size:12px">ball_engine_eml.m</span>.</p>
+  <p>The full trial loop, in the built .dlm since 2026-11-24; revised 2026-11-27 (ABORT) and 2026-11-30 (question subgraph, fig.&nbsp;1b) to 14 states / 25 transitions — installed by <span style="font-family:var(--mono);font-size:12px">build_trial_logic.m</span>, physics in <span style="font-family:var(--mono);font-size:12px">ball_engine_eml.m</span>.</p>
 </div>
 <figure>
 <div class="scroll">
-<svg viewBox="0 0 980 650" role="img" aria-label="Trial state machine: WAIT_HOME, HOLD, RELEASE_WAIT, ROLLING down the left column, then IMPACT, RINGDOWN, END_OF_TRIAL up the right column, looping back for the next trial. ABORT sits between the columns: the hand leaving home during ROLLING goes there, stamps HAND_LEFT_HOME, and ends the trial after 50 ms. Dashed edges are aborts and the trial timeout.">
+<svg viewBox="0 0 1000 775" role="img" aria-label="Trial state machine: WAIT_HOME, HOLD, RELEASE_WAIT, ROLLING down the left column, then IMPACT, RINGDOWN, END_OF_TRIAL up the right column, looping back for the next trial. ABORT sits between the columns: the hand leaving home during ROLLING goes there, stamps HAND_LEFT_HOME, raises the repeat flag and ends the trial after 50 ms. When the trial-protocol row asks a question, RINGDOWN exits to the QUESTION subgraph of figure 1b instead of END_OF_TRIAL. Dashed edges are aborts and the trial timeout.">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
       <path d="M0 0.5 L10 5 L0 9.5 z" fill="currentColor"/>
@@ -115,24 +117,27 @@ footer p{margin:4px 0}
   <text class="bd" x="58" y="386">phase = 1: ball parked at the slope top</text>
   <text class="bd" x="58" y="403">delay ~ U(ReleaseDelayMin, Max), from Ball_Engine</text>
 
-  <rect class="box" x="40" y="490" width="320" height="100" rx="9"/>
+  <rect class="box" x="40" y="490" width="320" height="115" rx="9"/>
   <text class="st" x="58" y="514">ROLLING</text>
   <text class="bd" x="58" y="536">phase = 2 · event BALL_RELEASE</text>
   <text class="bd" x="58" y="553">a = 5/7·g·sin(SlopeAngle), then −RollRes·g</text>
+  <text class="bd" x="58" y="570">ball hidden once s ≥ Load[OccludeDist], latched to trial end (v2: 20 cm)</text>
 
   <!-- ABORT, between the columns -->
-  <rect class="box" x="410" y="340" width="170" height="100" rx="9" style="stroke:var(--muted)"/>
+  <rect class="box" x="410" y="340" width="170" height="115" rx="9" style="stroke:var(--muted)"/>
   <text class="st" x="428" y="364">ABORT</text>
   <text class="bd" x="428" y="386">event HAND_LEFT_HOME</text>
   <text class="bd" x="428" y="403">stamped on entry, while</text>
   <text class="bd" x="428" y="420">logging is still on</text>
+  <text class="bd" x="428" y="437">repeat_trial = 1 (re-queue)</text>
 
   <!-- right column states (flow upward) -->
-  <rect class="box hot" x="620" y="490" width="320" height="100" rx="9"/>
+  <rect class="box hot" x="620" y="490" width="320" height="115" rx="9"/>
   <text class="st" x="638" y="514">IMPACT</text>
   <text class="bd" x="638" y="536">event CONTACT_START (once per trial)</text>
   <text class="bd" x="638" y="553">F = clamp(Kc·pen + Bc·d(pen)/dt, Fmax)</text>
   <text class="bd" x="638" y="570">→ handle force via KINARM_EP_Apply_Loads</text>
+  <text class="bd" x="638" y="587">(unseen when the ball is occluded)</text>
 
   <rect class="box" x="620" y="340" width="320" height="100" rx="9"/>
   <text class="st" x="638" y="364">RINGDOWN</text>
@@ -144,6 +149,11 @@ footer p{margin:4px 0}
   <text class="st" x="638" y="214">END_OF_TRIAL</text>
   <text class="bd" x="638" y="236">logging_enable = 0 · target_state = 0 · phase = 0</text>
   <text class="bd" x="638" y="253">send(e_Trial_End)</text>
+
+  <!-- question subgraph stub -->
+  <rect class="box plan" x="620" y="665" width="320" height="60" rx="9"/>
+  <text class="st dim" x="638" y="689">QUESTION subgraph → fig. 1b</text>
+  <text class="bd" x="638" y="708">phase = 3 · 2AFC answer · then END_OF_TRIAL</text>
 
   <!-- forward transitions, left column down -->
   <path class="ed" d="M200 140 V186" marker-end="url(#ah)"/>
@@ -167,22 +177,115 @@ footer p{margin:4px 0}
   <path class="ed" d="M700 340 V294" marker-end="url(#ah)"/>
   <text class="tl" x="712" y="313">after(300)[|v| &lt; 2 cm/s &amp;&amp; pen ≤ 0]  or  after(2500)</text>
 
+  <!-- RINGDOWN -> QUESTION (higher-priority twins of the two END exits) -->
+  <path class="ed" d="M940 400 H956 V695 H944" marker-end="url(#ah)"/>
+  <text class="tl" transform="rotate(-90 968 548)" x="968" y="548" text-anchor="middle">same two guards &amp;&amp; TP[AskQuestion] = 1  (higher priority)</text>
+
   <!-- abort: hand leaves home during HOLD / RELEASE_WAIT -> back to WAIT_HOME -->
   <path class="ed ab" d="M40 390 H20 V240 M40 240 H20 M20 240 V104 H36" marker-end="url(#ahm)"/>
   <text class="tl dim" transform="rotate(-90 12 300)" x="12" y="300" text-anchor="middle">hand leaves home → WAIT_HOME (no event)</text>
 
   <!-- abort: hand leaves home during ROLLING -> ABORT -> END -->
-  <path class="ed ab" d="M330 490 V465 H495 V444" marker-end="url(#ahm)"/>
-  <text class="tl dim" x="340" y="459">[HandInTarget == 0]</text>
+  <path class="ed ab" d="M330 490 V472 H495 V459" marker-end="url(#ahm)"/>
+  <text class="tl dim" x="340" y="466">[HandInTarget == 0]</text>
   <path class="ed ab" d="M580 390 H600 V240 H616" marker-end="url(#ahm)"/>
   <text class="tl dim" transform="rotate(-90 592 316)" x="592" y="316" text-anchor="middle">after(50, e_clk)</text>
 
   <!-- abort: trial timeout, no event -->
-  <path class="ed ab" d="M200 590 V616 H962 V240 H944" marker-end="url(#ahm)"/>
-  <text class="tl dim" x="580" y="636" text-anchor="middle">after(TP[TrialTimeout], e_clk) → END_OF_TRIAL (no event; 0 means 10 s)</text>
+  <path class="ed ab" d="M200 605 V745 H982 V240 H944" marker-end="url(#ahm)"/>
+  <text class="tl dim" x="420" y="765" text-anchor="middle">after(TP[TrialTimeout], e_clk) → END_OF_TRIAL (no event; 0 means 10 s)</text>
 </svg>
 </div>
-<figcaption><b>One trial, clockwise.</b> Solid edges are the normal sequence; dashed edges are aborts. The orange edge is the event the experiment exists for: penetration of the hand disk starts the penalty-contact force. Each of the three events is stamped by a state <b>entry</b> while logging is on: IMPACT stamps CONTACT_START, RINGDOWN stamps CONTACT_END, ABORT stamps HAND_LEFT_HOME and waits 50 ms before END_OF_TRIAL turns logging off. Stamping on a transition into END_OF_TRIAL loses the event in the same 1 ms tick, which is what the 2026-11-26 and 2026-11-27 lab data showed. Bounces after the first contact episode are physics only, in Ball_Engine.</figcaption>
+<figcaption><b>One trial, clockwise.</b> Solid edges are the normal sequence; dashed edges are aborts. The orange edge is the event the experiment exists for: penetration of the hand disk starts the penalty-contact force. Every event is stamped by a state <b>entry</b> while logging is on: IMPACT stamps CONTACT_START, RINGDOWN stamps CONTACT_END, ABORT stamps HAND_LEFT_HOME (and raises the repeat flag, so Dexterit-E re-runs the row at the end of the block) and waits 50 ms before END_OF_TRIAL turns logging off. Stamping on a transition into END_OF_TRIAL loses the event in the same 1 ms tick, which is what the 2026-11-26 and 2026-11-27 lab data showed. RINGDOWN has two exits to END_OF_TRIAL and two higher-priority twins to QUESTION with the same guards plus <span style="font-family:var(--mono);font-size:11.5px">ask_fb &gt; 0.5</span>, so a trial whose TP row sets AskQuestion goes through fig.&nbsp;1b before ending. Bounces after the first contact episode are physics only, in Ball_Engine.</figcaption>
+</figure>
+</section>
+
+<section class="sub">
+<div class="fighead">
+  <h2><span class="n">1b</span>Question subgraph (spidar_v2)</h2>
+  <p>Six states entered from RINGDOWN when the TP row's AskQuestion column is 1 (spidar_v2: test trials only, i.e. after the second ball of each standard + test pair). Ball_Engine draws two response zones and reads the hand against Target Table rows 3 and 4.</p>
+</div>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 980 560" role="img" aria-label="Question subgraph: QUESTION at the top centre, entered from RINGDOWN. The hand entering zone 3 goes to DWELL_FIRST on the left, zone 4 to DWELL_SECOND on the right; leaving a zone returns to QUESTION. After 700 milliseconds of dwell, RESP_FIRST or RESP_SECOND stamps the response event. Twenty seconds without an answer goes to RESP_NONE. All three response states leave for END_OF_TRIAL after 50 milliseconds.">
+  <defs>
+    <marker id="ah1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0 0.5 L10 5 L0 9.5 z" fill="currentColor"/>
+    </marker>
+    <marker id="ahm1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0 0.5 L10 5 L0 9.5 z" style="fill:var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- entry from fig. 1 -->
+  <text class="tl dim" x="490" y="14" text-anchor="middle">from RINGDOWN (fig. 1) when TP[AskQuestion] = 1</text>
+  <path class="ed" d="M490 20 V46" marker-end="url(#ah1b)"/>
+
+  <!-- QUESTION -->
+  <rect class="box hot" x="330" y="50" width="320" height="115" rx="9"/>
+  <text class="st" x="348" y="74">QUESTION</text>
+  <text class="bd" x="348" y="96">phase = 3 · event QUESTION_ON · no ball, no forces</text>
+  <text class="bd" x="348" y="113">zones = Target rows 3 (FIRST) and 4 (SECOND),</text>
+  <text class="bd" x="348" y="130">digits 1 / 2 drawn by Ball_Engine,</text>
+  <text class="bd" x="348" y="147">green while the hand is inside</text>
+
+  <!-- DWELL states -->
+  <rect class="box" x="40" y="230" width="240" height="85" rx="9"/>
+  <text class="st" x="58" y="254">DWELL_FIRST</text>
+  <text class="bd" x="58" y="276">hand inside zone 3</text>
+  <text class="bd" x="58" y="293">after() restarts on every entry</text>
+
+  <rect class="box" x="700" y="230" width="240" height="85" rx="9"/>
+  <text class="st" x="718" y="254">DWELL_SECOND</text>
+  <text class="bd" x="718" y="276">hand inside zone 4</text>
+  <text class="bd" x="718" y="293">after() restarts on every entry</text>
+
+  <!-- RESP states -->
+  <rect class="box" x="40" y="390" width="240" height="90" rx="9"/>
+  <text class="st" x="58" y="414">RESP_FIRST</text>
+  <text class="bd" x="58" y="436">event RESPONSE_FIRST (on entry)</text>
+  <text class="bd" x="58" y="453">"the first ball felt heavier"</text>
+
+  <rect class="box" x="700" y="390" width="240" height="90" rx="9"/>
+  <text class="st" x="718" y="414">RESP_SECOND</text>
+  <text class="bd" x="718" y="436">event RESPONSE_SECOND (on entry)</text>
+  <text class="bd" x="718" y="453">"the second ball felt heavier"</text>
+
+  <rect class="box" x="370" y="390" width="240" height="90" rx="9" style="stroke:var(--muted)"/>
+  <text class="st" x="388" y="414">RESP_NONE</text>
+  <text class="bd" x="388" y="436">event RESPONSE_NONE (on entry)</text>
+  <text class="bd" x="388" y="453">error trial · NOT re-queued</text>
+
+  <!-- QUESTION -> DWELL_FIRST / DWELL_SECOND -->
+  <path class="ed" d="M330 120 H160 V226" marker-end="url(#ah1b)"/>
+  <text class="tl" x="172" y="180">[HandInTarget[3] == 1]</text>
+  <path class="ed" d="M650 120 H820 V226" marker-end="url(#ah1b)"/>
+  <text class="tl" x="808" y="180" text-anchor="end">[HandInTarget[4] == 1]</text>
+
+  <!-- DWELL -> QUESTION (hand leaves the zone before 700 ms) -->
+  <path class="ed ab" d="M240 230 V150 H326" marker-end="url(#ahm1b)"/>
+  <text class="tl dim" x="250" y="143">leaves zone</text>
+  <path class="ed ab" d="M740 230 V150 H654" marker-end="url(#ahm1b)"/>
+  <text class="tl dim" x="730" y="143" text-anchor="end">leaves zone</text>
+
+  <!-- DWELL -> RESP -->
+  <path class="ed" d="M160 315 V386" marker-end="url(#ah1b)"/>
+  <text class="tl" x="172" y="355">after(700, e_clk)</text>
+  <path class="ed" d="M820 315 V386" marker-end="url(#ah1b)"/>
+  <text class="tl" x="808" y="355" text-anchor="end">after(700, e_clk)</text>
+
+  <!-- QUESTION -> RESP_NONE -->
+  <path class="ed ab" d="M490 165 V386" marker-end="url(#ahm1b)"/>
+  <text class="tl dim" x="500" y="280">after(20000, e_clk): no confirmed answer</text>
+
+  <!-- exits to END_OF_TRIAL -->
+  <path class="ed" d="M160 480 V508" marker-end="url(#ah1b)"/>
+  <path class="ed" d="M490 480 V508" marker-end="url(#ah1b)"/>
+  <path class="ed" d="M820 480 V508" marker-end="url(#ah1b)"/>
+  <text class="tl" x="490" y="540" text-anchor="middle">after(50, e_clk) → END_OF_TRIAL (fig. 1): logging off, next TP row</text>
+</svg>
+</div>
+<figcaption><b>Dwell to answer.</b> The subject moves the hand into zone 1 or 2 and rests there; the 700 ms timer lives in the chart and restarts whenever the hand re-enters, so a brush through a zone does not count. The three RESP states follow the same entry-stamp rule as ABORT: the response event is stamped on entry and END_OF_TRIAL follows 50 ms later. RESP_NONE is an error trial that is <b>not</b> re-queued. One caveat for the paired comparison: a dodged test trial that ABORT re-queues runs at the end of the block without a fresh standard before it, so its answer should be excluded, or <span style="font-family:var(--mono);font-size:11.5px">use_repeat_trial_flag</span> set to 0 in the generator.</figcaption>
 </figure>
 </section>
 
@@ -214,14 +317,15 @@ footer p{margin:4px 0}
   <text class="bd" x="56" y="111">TP Selector → current row</text>
 
   <!-- chart -->
-  <rect class="box hot" x="430" y="40" width="220" height="170" rx="9"/>
+  <rect class="box hot" x="430" y="40" width="220" height="185" rx="9"/>
   <text class="st" x="448" y="66">Trial_Control</text>
-  <text class="bd" x="448" y="88">Stateflow chart — fig. 1</text>
+  <text class="bd" x="448" y="88">Stateflow chart — fig. 1 / 1b</text>
   <text class="bd" x="448" y="105">fires every e_clk tick</text>
   <text class="bd" x="448" y="130">in:  Trial_Protocol (1×50)</text>
-  <text class="bd" x="448" y="147">     HandInTarget</text>
-  <text class="bd" x="448" y="164">out: target_row, target_state,</text>
-  <text class="bd" x="448" y="181">     logging_enable, e_Trial_End</text>
+  <text class="bd" x="448" y="147">     HandInTarget (rows 1–4)</text>
+  <text class="bd" x="448" y="164">     pen, speed, ask_fb (Ball_Engine)</text>
+  <text class="bd" x="448" y="181">out: target_row, target_state, phase,</text>
+  <text class="bd" x="448" y="198">     logging_enable, repeat_trial, e_Trial_End</text>
 
   <!-- GUI -> chart -->
   <path class="ed" d="M240 80 H426" marker-end="url(#ah2)"/>
@@ -232,7 +336,7 @@ footer p{margin:4px 0}
   <!-- HandInTarget -->
   <rect class="box" x="40" y="170" width="200" height="70" rx="9"/>
   <text class="st" x="56" y="194">KINARM_HandInTarget</text>
-  <text class="bd" x="56" y="214">target row vs hand pos</text>
+  <text class="bd" x="56" y="214">target rows vs hand pos</text>
   <path class="ed" d="M240 196 H426" marker-end="url(#ah2)"/>
   <text class="tl" x="333" y="187" text-anchor="middle">hand in target (0/1)</text>
 
@@ -253,9 +357,9 @@ footer p{margin:4px 0}
   <!-- Parameter Table Defn -->
   <rect class="box" x="40" y="320" width="260" height="100" rx="9"/>
   <text class="st" x="56" y="344">Parameter Table Defn</text>
-  <text class="bd" x="56" y="364">30 serialized Constant blocks:</text>
-  <text class="bd" x="56" y="381">Target · Load · TP · Task-wide</text>
-  <text class="bd" x="56" y="398">+ 2 task buttons</text>
+  <text class="bd" x="56" y="364">serialized Constant blocks:</text>
+  <text class="bd" x="56" y="381">Target · Load (14 cols) · TP (8 cols)</text>
+  <text class="bd" x="56" y="398">· Task-wide + 2 task buttons</text>
 
   <rect class="box ext" x="620" y="330" width="330" height="90" rx="9"/>
   <text class="st dim" x="636" y="354">Dexterit-E (operator PC)</text>
@@ -266,12 +370,12 @@ footer p{margin:4px 0}
   <path class="ed" d="M300 372 H616" marker-end="url(#ah2)"/>
   <text class="tl" x="458" y="363" text-anchor="middle">block names + values, xPC TCP at load</text>
 
-  <!-- planned physics row -->
+  <!-- physics row -->
   <rect class="box" x="380" y="460" width="280" height="80" rx="9"/>
   <text class="tag" x="596" y="480">BUILT</text>
   <text class="st" x="396" y="486">Ball_Engine (physics + contact)</text>
-  <text class="bd" x="396" y="506">penalty force, Load-row params;</text>
-  <text class="bd" x="396" y="523">hand pos from KINARM sensors</text>
+  <text class="bd" x="396" y="506">penalty force, Load-row params, occluder,</text>
+  <text class="bd" x="396" y="523">VCODEs incl. question zones; hand pos from KINARM</text>
 
   <rect class="box" x="720" y="460" width="230" height="80" rx="9"/>
   <text class="tag" x="886" y="480">BUILT</text>
@@ -279,15 +383,15 @@ footer p{margin:4px 0}
   <text class="bd" x="736" y="506">handle force, 30 N limit, 500 ms ramps</text>
   <text class="bd" x="736" y="523">(Exo chain kept, gated off on an EP)</text>
 
-  <path class="ed" d="M540 210 V456" marker-end="url(#ah2)"/>
-  <text class="tl dim" x="552" y="300">trial phase,</text>
+  <path class="ed" d="M540 225 V456" marker-end="url(#ah2)"/>
+  <text class="tl dim" x="552" y="300">trial phase (0–3),</text>
   <text class="tl dim" x="552" y="316">release command</text>
 
   <path class="ed" d="M660 500 H716" marker-end="url(#ah2)"/>
   <text class="tl dim" x="688" y="491" text-anchor="middle">Fx, Fy</text>
 </svg>
 </div>
-<figcaption><b>The chart never touches hardware directly.</b> Dexterit-E's stock GUI Control block owns the trial sequence: it clocks the chart at 1&nbsp;kHz, hands it the current TP row, and advances to the next row when the chart sends <code style="font:11.5px var(--mono)">e_Trial_End</code>. The Parameter Table Defn block does nothing at run time — its 30 named constants are read once by Dexterit-E to build the protocol editor. Ball_Engine also precomputes the random release delay and timeout guards for the chart (R2013a chart codegen cannot lower rand() or boolean arithmetic), and its commanded force runs through the End-Point loads block with a 30 N limit and 500 ms ramps. The Exoskeleton chain stays in the model but Dexterit-E gates it to zero on this robot, which is why the first three lab sessions felt nothing.</figcaption>
+<figcaption><b>The chart never touches hardware directly.</b> Dexterit-E's stock GUI Control block owns the trial sequence: it clocks the chart at 1&nbsp;kHz, hands it the current TP row, and advances to the next row when the chart sends <code style="font:11.5px var(--mono)">e_Trial_End</code>. The Parameter Table Defn block does nothing at run time — its named constants are read once by Dexterit-E to build the protocol editor. Ball_Engine also precomputes the random release delay, the timeout and the AskQuestion flag for the chart (R2013a chart codegen cannot lower rand() or boolean arithmetic), draws every VCODE primitive including the occluded ball and the question zones, and its commanded force runs through the End-Point loads block with a 30 N limit and 500 ms ramps. The Exoskeleton chain stays in the model but Dexterit-E gates it to zero on this robot, which is why the first three lab sessions felt nothing.</figcaption>
 </figure>
 </section>
 
@@ -332,7 +436,7 @@ footer p{margin:4px 0}
 </section>
 
 <footer>
-  <p><b>Events to log</b> (fig. 1): <code>BALL_RELEASE</code> · <code>CONTACT_START</code> · <code>CONTACT_END</code> · <code>HAND_LEFT_HOME</code>; button presses auto-log as <code>TASK_BUTTON_n_CLICKED</code>.</p>
-  <p><b>Parameter sources:</b> TP row — HomeTarget, BallTarget, Load, HoldTime, ReleaseDelayMin/Max, TrialTimeout · Load row — BallMass, BallRadius, SlopeAngle, SlopeLength, FlatLength, RollRes, Kc, Bc, Fmax, HapticsOn, TransientAmp, TransientFreq · Task-wide — HandRadius, ApproachDir.</p>
+  <p><b>Events to log</b> (fig. 1 / 1b): <code>BALL_RELEASE</code> · <code>CONTACT_START</code> · <code>CONTACT_END</code> · <code>HAND_LEFT_HOME</code> (error, re-queued) · <code>QUESTION_ON</code> · <code>RESPONSE_FIRST</code> · <code>RESPONSE_SECOND</code> · <code>RESPONSE_NONE</code> (error); button presses auto-log as <code>TASK_BUTTON_n_CLICKED</code>.</p>
+  <p><b>Parameter sources:</b> TP row — HomeTarget, BallTarget, Load, HoldTime, ReleaseDelayMin/Max, TrialTimeout, AskQuestion · Load row — BallMass, BallRadius, SlopeAngle, SlopeLength, FlatLength, RollRes, Kc, Bc, Fmax, HapticsOn, TransientAmp, TransientFreq, DrawRadius, OccludeDist · Target rows 3/4 — the question zones (VisRadius drawn, LogRadius dwell) · Task-wide — HandRadius, ApproachDir.</p>
 </footer>
 </div>

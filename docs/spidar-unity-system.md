@@ -84,14 +84,21 @@ Haptics server  pi@192.168.13.233    Pi "rpsahs233d" (aarch64)
 - **Preferred (no cable):** the physics Pi is on the lab Wi-Fi —
   `ssh -i <key> ahs@192.168.200.170` from any machine on the Aterm router
   (the build PC is wired to it).
+  The Wi-Fi address is DHCP and drifts (seen as 192.168.200.156 on
+  2026-12-03 from the Mac, wired to the same router): resolve it as
+  `rpsahs235s.local` (mDNS answers with both the Wi-Fi and the
+  192.168.11.235 rig address) or look for the Pi MAC `d8:3a:dd:17:e9:e3`.
 - **Haptics Pi (always via hop):**
   `ssh -o ProxyCommand="ssh -i <key> -W %h:%p ahs@192.168.11.235" -i <key> pi@192.168.13.233`
   (from Wi-Fi, use 192.168.200.170 as the hop host).
 - **Cable fallback:** plug the rig Ethernet into a USB adapter, static IP
   `192.168.11.50/24`, no gateway, then reach 192.168.11.235 directly.
-- **Key:** `key_ahs_user_202002031447_klab` (no passphrase), kept at
-  `C:\Users\Supat\.ssh\` on the build PC — never in this repo. Same key
-  for both hosts.
+- **Key:** `key_ahs_user_202002031447_klab` (RSA 2048, no passphrase), kept at
+  `C:\Users\Supat\.ssh\` on the build PC and at `~/.ssh/key_ahs_klab` on the
+  Mac (since 2026-12-03) — never in this repo. Same key for both hosts.
+- **Mac aliases** (`~/.ssh/config`, 2026-12-03): `ssh ahs-phy` = physics Pi
+  by mDNS name, `ssh ahs-dev` = haptics Pi through it (ProxyJump). If mDNS
+  fails, `ssh -o HostName=<current Wi-Fi IP> ahs-phy`.
 - **Admin scripts** (`SPIDAR-UNITY\newAhsCmd\AhsCmd010_script\`):
   `isAlive / status / update / reboot / shutdown _ahs_system.sh`
   (first run takes `ahs@<phy-ip> pi@<dev-ip>` args, then remembers them).
@@ -125,3 +132,15 @@ stays fixed (mirrors the SPIDAR design where physics never changed).
 Next step: generate `impact_v1.dtp` — 9 condition Load rows + standard,
 TP rows alternating standard/test, stimuli anchored at the display centre
 (≈ global (−22.25, 10) cm, user-eyeballed).
+
+## Provenance of the Pi software (found 2026-12-04)
+
+The server binary on the physics Pi, `test053_ode_7dof_raspi`, carries its
+build log: built 2023-06-16 on a development Pi `rpsdev189` from a git commit
+by **Katsuhito Akahane** (hi.pi.titech.ac.jp, Tokyo Tech), who also signs the
+parameter file "(C)2020 Katsuhito AKAHANE". The AHS framework (ODE server,
+SPIDAR server, Unity client under `Assets/AhsUnityAssets/`) is therefore his
+work, and the student's experiment is a scene on top of it. No source for the
+Pi binaries is in the lab's copies. The binary runs unmodified on the Mac in
+Docker, see `unity/ode-server/README.md`.
+

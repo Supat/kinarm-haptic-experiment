@@ -140,20 +140,38 @@ ROLLING when the design requires a stationary hand.
 
 Rendered by `sim/mock_display.py`.
 
-### spidar_v1 mocks (2026-11-27)
+### spidar_v2 mocks (2026-11-27, updated 2026-12-01)
 
 The SPIDAR port uses the same scene with the protocol's own geometry (home ring at
 -22.25, 10 cm; slope top at 7.75, 10 cm; ball rolls right to left). Rendered by
-`sim/mock_spidar.py` from the values in `protocols/make_spidar_v1.py`:
+`sim/mock_spidar.py` from the values in `protocols/make_spidar_v2.py`:
 
-![spidar_v1 storyboard](mockups/spidar_storyboard.png)
+![spidar_v2 storyboard](mockups/spidar_storyboard.png)
 
-![spidar_v1 condition matrix](mockups/spidar_conditions.png)
+![spidar_v2 condition matrix](mockups/spidar_conditions.png)
+
+![spidar_v3 condition matrix](mockups/spidar_v3_conditions.png)
+
+spidar_v3 (`protocols/make_spidar_v3.py`, 2026-12-01) keeps the v2 display and chart and only
+changes the speed axis: a five-step slope ladder 11.2 / 12.9 / 15.0 / 16.8 / 18.9 cm (about
+0.78 to 1.03 m/s at contact) whose middle rung is the standard's own 15 cm, so normal × s3 is a
+physically identical pair that measures the second-ball bias. 15 conditions × 6 reps = 180
+trials; every slope ends before the 20 cm occluder edge. The v2 pilot (2026-12-01, two sessions)
+saturated the 2AFC at 0.74 and 1.20 m/s, which is what the finer ladder fixes.
 
 The dashed circle in the matrix is the 3 cm contact ball the hand feels; only the drawn
 radius (2.1 / 3.0 / 4.2 cm) and the slope length (10 / 15 / 25 cm, giving roughly 0.75 /
 0.93 / 1.21 m/s at the hand) change between conditions.
 
+v2 additions shown in the storyboard: the **occluder** (OccludeDist = 20 cm in every
+condition: the ball vanishes at the same dotted edge every trial, like the paper taped over
+the SPIDAR screen, so the last 66 / 54 / 44 ms and the impact are felt unseen; the hide
+is latched, so the rebound never brings the ball back into view) and the **2AFC question** after the second ball of each pair (two zones
+at -26.25, 2 and -18.25, 2 cm, Target Table rows 3 and 4, drawn 2.5 cm with bar-segment
+digits 1 and 2; green while the hand is inside; 700 ms dwell answers "which ball felt
+heavier"; RESPONSE_NONE after 20 s). Standard trials skip the question.
+
 Interactive version: `sim/spidar_preview.html` (open in a browser; follows the protocol's
-90-trial sequence or any chosen condition, shows the chart phases and event stamps).
+90-trial sequence or any chosen condition, shows the chart phases and event stamps, the
+occluder and the question with Answer 1 / Answer 2 buttons or auto-answer).
 Published copy: https://claude.ai/artifact/JWubs3bAvenuGE9iM5NqCq
